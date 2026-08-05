@@ -226,7 +226,7 @@
 </head>
 <body>
   <div class="card" role="application" aria-label="Beratungswegweiser für Promovierende">
-    <h1>Beratungswegweiser - Promovierende</h1>
+    <h1>Guide to Services and Support for Supervisors at FZJ</h1>
 
     <button id="homeButton" aria-label="Startseite / Zurück zur Übersicht">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -248,7 +248,9 @@
       </svg>
     </button>
 
-    <p class="small">Hilfe, Unterstützung und weitere Angebote</p>
+    <p class="small">Use the guide below to filter the available services and support options, or browse the overview below. 
+
+Please note that further information and additional services are available on the FZJ intranet.</p>
 
     <div class="progress-wrapper" aria-live="polite" aria-atomic="true">
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
@@ -270,47 +272,42 @@
   <script>
     const treeData = [
   {
-    "label": "I'm not sure who to contact.",
-    "color": "#faeb5a",
-    "children": []
-  },
-  {
     "label": "I'm looking for information on services at FZJ to strengthen well-being or find support in challenging situations.",
-    "color": "#ff9900",
+    "color": "#adbde3",
     "children": [
       {
         "label": "I'm looking for services to strengthen general well-being.",
-        "color": "#ff9900",
+        "color": "#adbde3",
         "children": [
           {
             "label": "I'm looking for sports activities at FZJ to strengthen well-being.",
-            "color": "#ff9900",
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I would like to learn about social activities at FZJ.",
-            "color": "#ff9900",
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I would like information on stress management and healthy nutrition.",
-            "color": "#ff9900",
+            "color": "#adbde3",
             "children": []
           }
         ]
       },
       {
         "label": "I'm looking for support in challenging personal situations.",
-        "color": "#ff9900",
+        "color": "#adbde3",
         "children": [
           {
             "label": "I feel highly stressed and need support.",
-            "color": "#ff9900",
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I'm looking for support regarding experiences, observations, or cases of discrimination and/or sexual harassment.",
-            "color": "#ff9900",
+            "color": "#adbde3",
             "children": []
           }
         ]
@@ -319,51 +316,51 @@
   },
   {
     "label": "I'm looking for support with conflicts or difficult situations.",
-    "color": "#eb5f73",
+    "color": "#adbde3",
     "children": [
       {
         "label": "I'm looking foradvice regarding good scientific practice or would like to report a possible breach.",
-        "color": "#eb5f73",
+        "color": "#adbde3",
         "children": []
       },
       {
         "label": "I have questions about discrimination, sexual harassment, or related allegations.",
-        "color": "#eb5f73",
+        "color": "#adbde3",
         "children": [
           {
             "label": "I would like to make an official complaint about possible discrimination and/or sexual harassment.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "There is an allegation of discrimination and/or sexual harassment in my team, and I am looking for support.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           }
         ]
       },
       {
         "label": "I'm experiencing difficulties in supervision or communication with a doctoral researcher.",
-        "color": "#eb5f73",
+        "color": "#adbde3",
         "children": []
       },
       {
         "label": "I have observed or experienced irregular or questionable conduct and am looking for advice with the possibility of a legal assessment.",
-        "color": "#eb5f73",
+        "color": "#adbde3",
         "children": [
           {
             "label": "I would like to report a matter anonymously.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I would like confidential advice, with the possibility of a formal review or investigation, e.g. in cases of suspected corruption or breaches of internal guidelines.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I would like advice and support from the Works Council, where appropriate also for clarification or mediation in a conflict.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           }
         ]
@@ -372,28 +369,28 @@
   },
   {
     "label": "I'm looking for information and support regarding particular life situations.",
-    "color": "#af82b9",
+    "color": "#adbde3",
     "children": [
       {
         "label": "I'm looking for information for employees with care responsibilities, e.g. for children or relatives in need of care.",
-        "color": "#af82b9",
+        "color": "#adbde3",
         "children": []
       },
       {
         "label": "I'm looking for support for international employees  at FZJ, e.g. regarding residence, social security, or tax-related questions.",
-        "color": "#af82b9",
+        "color": "#adbde3",
         "children": []
       },
       {
         "label": "I'm looking for support for employees  with specific health-related support needs.",
-        "color": "#af82b9",
+        "color": "#adbde3",
         "children": []
       }
     ]
   },
   {
     "label": "I would like to further develop my supervision skills.",
-    "color": "#023d6b",
+    "color": "#adbde3",
     "children": []
   },
   {
@@ -406,27 +403,27 @@
         "children": [
           {
             "label": "I'm looking for information and support regarding national and international collaborations, e.g. initiating collaborations, partner structures, or formal framework conditions.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I'm looking for information on mobility and funding programmes for early career researchers in my team, e.g. travel, exchange, scholarships, or awards.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I'm looking for support with innovation, knowledge transfer, and potential applications of my research, e.g. patents, spin-offs, transfer opportunities, or collaboration opportunities.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I would like to take greater account of diversity, equity, and inclusion (DEI) in my research and/or need support integrating these aspects into third-party funding proposals.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I'm looking for information and support regarding publications, e.g. open access, bibliometrics, research data management, or funding opportunities.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           }
         ]
@@ -437,17 +434,17 @@
         "children": [
           {
             "label": "I'm looking for IT support.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I'm looking for support with graphic design and printed materials.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           },
           {
             "label": "I have questions about contracts or administrative procedures.",
-            "color": null,
+            "color": "#adbde3",
             "children": []
           }
         ]
@@ -456,21 +453,21 @@
   },
   {
     "label": "I would like to network and exchange ideas.",
-    "color": "#b9d25f",
+    "color": "#adbde3",
     "children": [
       {
         "label": "I would like to network with other supervisors.",
-        "color": "#b9d25f",
+        "color": "#adbde3",
         "children": []
       },
       {
         "label": "I'm interested in academic or subject-specific networks at FZJ.",
-        "color": "#b9d25f",
+        "color": "#adbde3",
         "children": []
       },
       {
         "label": "I'm looking for topic- or target-group-specific networks or communities.",
-        "color": "#b9d25f",
+        "color": "#adbde3",
         "children": []
       }
     ]
