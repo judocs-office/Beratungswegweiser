@@ -841,258 +841,404 @@
 <script>
 
     const treeData = [
+  {
+    "label": "I'm looking for information on services at FZJ to strengthen well-being or find support in challenging situations.",
+    "color": "#adbde3",
+    "children": [
       {
-        "label": "I'm looking for information on services at FZJ to strengthen well-being or find support in challenging situations.",
+        "label": "I'm looking for services to strengthen general well-being.",
         "color": "#adbde3",
         "children": [
           {
-            "label": "I'm looking for services to strengthen general well-being.",
+            "label": "I'm looking for sports activities at FZJ to strengthen well-being.",
             "color": "#adbde3",
-            "children": [
-              {
-                "label": "I'm looking for sports activities at FZJ to strengthen well-being.",
-                "color": "#adbde3",
-                "selection": {"type": "topic", "values": ["Sports"]},
-                "children": []
-              },
-              {
-                "label": "I would like to learn about social activities at FZJ.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["exchange-b"]},
-                "children": []
-              },
-              {
-                "label": "I would like information on stress management and healthy nutrition.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["p-e", "social-counselling"]},
-                "children": []
-              }
-            ]
+            "children": [],
+            "selection": {
+              "type": "topic",
+              "values": [
+                "Sports"
+              ]
+            }
           },
           {
-            "label": "I'm looking for support in challenging personal situations.",
+            "label": "I would like to learn about social activities at FZJ.",
             "color": "#adbde3",
-            "children": [
-              {
-                "label": "I feel highly stressed and need support.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["social-counselling"]},
-                "children": []
-              },
-              {
-                "label": "I'm looking for support regarding experiences, observations, or cases of discrimination and/or sexual harassment.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["gb", "social-counselling", "bfc"]},
-                "children": []
-              }
-            ]
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "exchange-b"
+              ]
+            }
+          },
+          {
+            "label": "I would like information on stress management and healthy nutrition.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "p-e",
+                "social-counselling"
+              ]
+            }
           }
         ]
       },
-
       {
-        "label": "I'm looking for support with conflicts or difficult situations.",
+        "label": "I'm looking for support in challenging personal situations.",
         "color": "#adbde3",
         "children": [
           {
-            "label": "I'm looking for advice regarding good scientific practice or would like to report a possible breach.",
+            "label": "I feel highly stressed and need support.",
             "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["ombud"]},
-            "children": []
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "social-counselling"
+              ]
+            }
           },
           {
-            "label": "I have questions about discrimination, sexual harassment, or related allegations.",
+            "label": "I'm looking for support regarding experiences, observations, or cases of discrimination and/or sexual harassment.",
             "color": "#adbde3",
-            "children": [
-              {
-                "label": "I would like to make an official complaint about possible discrimination and/or sexual harassment.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["agg"]},
-                "children": []
-              },
-              {
-                "label": "There is an allegation of discrimination and/or sexual harassment in my team, and I am looking for support.",
-                "color": "#adbde3",
-                "children": [
-                  {
-                    "label": "I would like confidential initial advice to help assess the situation and possible next steps.",
-                    "color": "#adbde3",
-                    "selection": {"type": "ids", "values": ["social-counselling"]},
-                    "children": []
-                  },
-                  {
-                    "label": "I'm looking for support in dealing with the allegation and, if appropriate, with clarification or mediation within the team.",
-                    "color": "#adbde3",
-                    "selection": {"type": "ids", "values": ["gb"]},
-                    "children": []
-                  },
-                  {
-                    "label": "I would like advice on institutional options for action and supportive measures in the team context.",
-                    "color": "#adbde3",
-                    "selection": {"type": "ids", "values": ["bfc"]},
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "label": "I'm experiencing difficulties in supervision or communication with a doctoral researcher.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["judocs-counselling", "judocs-supervisors"]},
-            "children": []
-          },
-          {
-            "label": "I have observed or experienced irregular or questionable conduct and am looking for advice with the possibility of a legal assessment.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "I would like to report a matter anonymously.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["compliance"]},
-                "children": []
-              },
-              {
-                "label": "I would like confidential advice, with the possibility of a formal review or investigation, e.g. in cases of suspected corruption or breaches of internal guidelines.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["compliance"]},
-                "children": []
-              },
-              {
-                "label": "I would like advice and support from the Works Council, where appropriate also for clarification or mediation in a conflict.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["br"]},
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-
-      {
-        "label": "I'm looking for information and support regarding particular life situations.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "I'm looking for information for employees with care responsibilities, e.g. for children or relatives in need of care.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["bfc"]},
-            "children": []
-          },
-          {
-            "label": "I'm looking for support for international employees at FZJ, e.g. regarding residence, social security, or tax-related questions.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["international"]},
-            "children": []
-          },
-          {
-            "label": "I'm looking for support for employees with specific health-related support needs.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["sbv", "social-counselling"]},
-            "children": []
-          }
-        ]
-      },
-
-      {
-        "label": "I would like to further develop my supervision skills.",
-        "color": "#adbde3",
-        "selection": {"type": "ids", "values": ["judocs-supervisors"]},
-        "children": []
-      },
-
-      {
-        "label": "I'm looking for central FZJ support services for everyday research work or administrative tasks.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "I'm looking for services to support everyday research work.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "I'm looking for information and support regarding national and international collaborations, e.g. initiating collaborations, partner structures, or formal framework conditions.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["nib"]},
-                "children": []
-              },
-              {
-                "label": "I'm looking for information on mobility and funding programmes for early career researchers in my team, e.g. travel, exchange, scholarships, or awards.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["mobility"]},
-                "children": []
-              },
-              {
-                "label": "I'm looking for support with innovation, knowledge transfer, and potential applications of my research, e.g. patents, spin-offs, transfer opportunities, or collaboration opportunities.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["i"]},
-                "children": []
-              },
-              {
-                "label": "I would like to take greater account of diversity, equity, and inclusion (DEI) in my research and/or need support integrating these aspects into third-party funding proposals.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["dei"]},
-                "children": []
-              },
-              {
-                "label": "I'm looking for information and support regarding publications, e.g. open access, bibliometrics, research data management, or funding opportunities.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["zb"]},
-                "children": []
-              }
-            ]
-          },
-          {
-            "label": "I'm looking for support with administrative tasks.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "I'm looking for IT support.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["its"]},
-                "children": []
-              },
-              {
-                "label": "I'm looking for support with graphic design and printed materials.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["m-sg"]},
-                "children": []
-              },
-              {
-                "label": "I have questions about contracts or administrative procedures.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["p-b"]},
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-
-      {
-        "label": "I would like to network and exchange ideas.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "I would like to network with other supervisors.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["exchange-b"]},
-            "children": []
-          },
-          {
-            "label": "I'm interested in academic or subject-specific networks at FZJ.",
-            "color": "#adbde3",
-            "selection": {"type": "topic", "values": ["Networks"]},
-            "children": []
-          },
-          {
-            "label": "I'm looking for topic- or target-group-specific networks or communities.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["exchange-b"]},
-            "children": []
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "gb",
+                "social-counselling",
+                "bfc"
+              ]
+            }
           }
         ]
       }
-    ];
+    ]
+  },
+  {
+    "label": "I'm looking for support with conflicts or difficult situations.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "I'm looking for advice regarding good scientific practice or would like to report a possible breach.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "ombud"
+          ]
+        }
+      },
+      {
+        "label": "I have questions about discrimination, sexual harassment, or related allegations.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "I would like to make an official complaint about possible discrimination and/or sexual harassment.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "agg"
+              ]
+            }
+          },
+          {
+            "label": "There is an allegation of discrimination and/or sexual harassment in my team, and I am looking for support.",
+            "color": "#adbde3",
+            "children": [
+              {
+                "label": "I would like confidential initial advice to help assess the situation and possible next steps.",
+                "color": "#adbde3",
+                "children": [],
+                "selection": {
+                  "type": "ids",
+                  "values": [
+                    "social-counselling"
+                  ]
+                }
+              },
+              {
+                "label": "I'm looking for support in dealing with the allegation and, if appropriate, with clarification or mediation within the team.",
+                "color": "#adbde3",
+                "children": [],
+                "selection": {
+                  "type": "ids",
+                  "values": [
+                    "gb"
+                  ]
+                }
+              },
+              {
+                "label": "I would like advice on institutional options for action and supportive measures in the team context.",
+                "color": "#adbde3",
+                "children": [],
+                "selection": {
+                  "type": "ids",
+                  "values": [
+                    "bfc"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "I'm experiencing difficulties in supervision or communication with a doctoral researcher.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "judocs-counselling",
+            "judocs-supervisors"
+          ]
+        }
+      },
+      {
+        "label": "I have observed or experienced irregular or questionable conduct and am looking for advice with the possibility of a legal assessment.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "I would like to report a matter anonymously.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "compliance"
+              ]
+            }
+          },
+          {
+            "label": "I would like confidential advice, with the possibility of a formal review or investigation, e.g. in cases of suspected corruption or breaches of internal guidelines.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "compliance"
+              ]
+            }
+          },
+          {
+            "label": "I would like advice and support from the Works Council, where appropriate also for clarification or mediation in a conflict.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "br"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "I'm looking for information and support regarding particular life situations.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "I'm looking for information for employees with care responsibilities, e.g. for children or relatives in need of care.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "bfc"
+          ]
+        }
+      },
+      {
+        "label": "I'm looking for support for international employees at FZJ, e.g. regarding residence, social security, or tax-related questions.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "international"
+          ]
+        }
+      },
+      {
+        "label": "I'm looking for support for employees with specific health-related support needs.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "sbv",
+            "social-counselling"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "label": "I would like to further develop my supervision skills.",
+    "color": "#adbde3",
+    "children": [],
+    "selection": {
+      "type": "ids",
+      "values": [
+        "judocs-supervisors"
+      ]
+    }
+  },
+  {
+    "label": "I'm looking for central FZJ support services for everyday research work or administrative tasks.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "I'm looking for services to support everyday research work.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "I'm looking for information and support regarding national and international collaborations, e.g. initiating collaborations, partner structures, or formal framework conditions.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "nib"
+              ]
+            }
+          },
+          {
+            "label": "I'm looking for information on mobility and funding programmes for early career researchers in my team, e.g. travel, exchange, scholarships, or awards.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "mobility"
+              ]
+            }
+          },
+          {
+            "label": "I'm looking for support with innovation, knowledge transfer, and potential applications of my research, e.g. patents, spin-offs, transfer opportunities, or collaboration opportunities.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "i"
+              ]
+            }
+          },
+          {
+            "label": "I would like to take greater account of diversity, equity, and inclusion (DEI) in my research and/or need support integrating these aspects into third-party funding proposals.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "dei"
+              ]
+            }
+          },
+          {
+            "label": "I'm looking for information and support regarding publications, e.g. open access, bibliometrics, research data management, or funding opportunities.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "zb"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "I'm looking for support with administrative tasks.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "I'm looking for IT support.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "its",
+                "dokms"
+              ]
+            }
+          },
+          {
+            "label": "I'm looking for support with graphic design and printed materials.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "m-sg"
+              ]
+            }
+          },
+          {
+            "label": "I have questions about contracts or administrative procedures.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "p-b"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "I would like to network and exchange ideas.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "I would like to network with other supervisors.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "exchange-b"
+          ]
+        }
+      },
+      {
+        "label": "I'm interested in academic or subject-specific networks at FZJ.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "topic",
+          "values": [
+            "Networks"
+          ]
+        }
+      },
+      {
+        "label": "I'm looking for topic- or target-group-specific networks or communities.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "exchange-b"
+          ]
+        }
+      }
+    ]
+  }
+];
 
 
     const root = document.getElementById('tree-root');

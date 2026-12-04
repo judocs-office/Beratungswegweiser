@@ -848,258 +848,404 @@
 <script>
 
     const treeData = [
+  {
+    "label": "Ich suche Informationen zu Angeboten am FZJ, um Wohlbefinden zu stärken oder Unterstützung in belastenden Situationen zu finden.",
+    "color": "#adbde3",
+    "children": [
       {
-        "label": "Ich suche Informationen zu Angeboten am FZJ, um Wohlbefinden zu stärken oder Unterstützung in belastenden Situationen zu finden.",
+        "label": "Ich suche Angebote zur Stärkung des allgemeinen Wohlbefindens.",
         "color": "#adbde3",
         "children": [
           {
-            "label": "Ich suche Angebote zur Stärkung des allgemeinen Wohlbefindens.",
+            "label": "Ich suche Sportangebote am FZJ, um das Wohlbefinden zu stärken.",
             "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich suche Sportangebote am FZJ, um das Wohlbefinden zu stärken.",
-                "color": "#adbde3",
-                "selection": {"type": "topic", "values": ["Sport"]},
-                "children": []
-              },
-              {
-                "label": "Ich möchte soziale Aktivitäten am FZJ kennenlernen.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["austausch-b"]},
-                "children": []
-              },
-              {
-                "label": "Ich möchte mich zu Stressbewältigung und gesunder Ernährung informieren.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["p-e", "sozialberatung"]},
-                "children": []
-              }
-            ]
+            "children": [],
+            "selection": {
+              "type": "topic",
+              "values": [
+                "Sport"
+              ]
+            }
           },
           {
-            "label": "Ich suche Unterstützung in belastenden persönlichen Situationen.",
+            "label": "Ich möchte soziale Aktivitäten am FZJ kennenlernen.",
             "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich fühle mich stressbedingt stark belastet und suche Unterstützung.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["sozialberatung"]},
-                "children": []
-              },
-              {
-                "label": "Ich suche Unterstützung bei Erfahrungen, Beobachtungen oder Fällen von Diskriminierung und/oder sexueller Belästigung.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["gb", "sozialberatung", "bfc"]},
-                "children": []
-              }
-            ]
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "austausch-b"
+              ]
+            }
+          },
+          {
+            "label": "Ich möchte mich zu Stressbewältigung und gesunder Ernährung informieren.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "p-e",
+                "sozialberatung"
+              ]
+            }
           }
         ]
       },
-
       {
-        "label": "Ich suche Unterstützung bei Konflikten oder schwierigen Situationen.",
+        "label": "Ich suche Unterstützung in belastenden persönlichen Situationen.",
         "color": "#adbde3",
         "children": [
           {
-            "label": "Ich suche eine Einschätzung zu Fragen der guten wissenschaftlichen Praxis oder möchte einen möglichen Verstoß melden.",
+            "label": "Ich fühle mich stressbedingt stark belastet und suche Unterstützung.",
             "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["ombud"]},
-            "children": []
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "sozialberatung"
+              ]
+            }
           },
           {
-            "label": "Ich habe Fragen zu Diskriminierung, sexueller Belästigung oder entsprechenden Vorwürfen.",
+            "label": "Ich suche Unterstützung bei Erfahrungen, Beobachtungen oder Fällen von Diskriminierung und/oder sexueller Belästigung.",
             "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich möchte mich über eine mögliche Diskriminierung und/oder sexuelle Belästigung offiziell beschweren.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["agg"]},
-                "children": []
-              },
-              {
-                "label": "In meinem Team gibt es einen Vorwurf von Diskriminierung und/oder sexueller Belästigung, und ich suche Unterstützung.",
-                "color": "#adbde3",
-                "children": [
-                  {
-                    "label": "Ich möchte eine vertrauliche Erstberatung zur Einordnung der Situation und zu möglichen nächsten Schritten.",
-                    "color": "#adbde3",
-                    "selection": {"type": "ids", "values": ["sozialberatung"]},
-                    "children": []
-                  },
-                  {
-                    "label": "Ich suche Unterstützung im Umgang mit dem Vorwurf und gegebenenfalls bei einer Klärung oder Vermittlung im Team.",
-                    "color": "#adbde3",
-                    "selection": {"type": "ids", "values": ["gb"]},
-                    "children": []
-                  },
-                  {
-                    "label": "Ich möchte mich zu institutionellen Handlungsmöglichkeiten und unterstützenden Maßnahmen im Teamkontext beraten lassen.",
-                    "color": "#adbde3",
-                    "selection": {"type": "ids", "values": ["bfc"]},
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "label": "Ich erlebe Schwierigkeiten in der Betreuung oder Kommunikation mit meiner:m Promovierenden.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["judocs-beratung", "judocs-betreuende"]},
-            "children": []
-          },
-          {
-            "label": "Ich habe regelwidriges oder fragwürdiges Verhalten beobachtet oder erlebt und suche Beratung mit der Möglichkeit einer rechtlichen Einschätzung.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich möchte einen Sachverhalt anonym melden.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["compliance"]},
-                "children": []
-              },
-              {
-                "label": "Ich möchte vertraulich beraten werden, mit der Möglichkeit einer formalen Prüfung oder Ermittlung, z. B. bei Korruptionsverdacht oder Verstößen gegen interne Richtlinien.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["compliance"]},
-                "children": []
-              },
-              {
-                "label": "Ich möchte Beratung und Unterstützung durch den Betriebsrat erhalten, gegebenenfalls auch zur Klärung oder Vermittlung in einem Konflikt.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["br"]},
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-
-      {
-        "label": "Ich suche Informationen und Unterstützung zu besonderen Lebenssituationen.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "Ich suche Informationen für Mitarbeitende mit Care-Verantwortung, z. B. für Kinder oder pflegebedürftige Angehörige.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["bfc"]},
-            "children": []
-          },
-          {
-            "label": "Ich suche Unterstützung für internationale Mitarbeitende am FZJ, z. B. zu aufenthaltsrechtlichen, sozialrechtlichen oder steuerrechtlichen Fragen.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["international"]},
-            "children": []
-          },
-          {
-            "label": "Ich suche Unterstützung für Mitarbeitende mit besonderen gesundheitlichen Bedarfen.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["sbv", "sozialberatung"]},
-            "children": []
-          }
-        ]
-      },
-
-      {
-        "label": "Ich möchte meine Betreuungskompetenzen weiterentwickeln.",
-        "color": "#adbde3",
-        "selection": {"type": "ids", "values": ["judocs-betreuende"]},
-        "children": []
-      },
-
-      {
-        "label": "Ich suche zentrale Unterstützungsangebote und Services des FZJ für den Forschungsalltag oder für administrative Aufgaben.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "Ich suche Angebote zur Unterstützung im Forschungsalltag.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich suche Informationen und Unterstützung zu nationalen und internationalen Kooperationen, z. B. Anbahnung, Partnerstrukturen oder formale Rahmenbedingungen.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["nib"]},
-                "children": []
-              },
-              {
-                "label": "Ich suche Informationen zu Mobilitäts- und Förderprogrammen für Early Career Researchers in meinem Team, z. B. Reisen, Austausch, Stipendien oder Preise.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["mobilitaet"]},
-                "children": []
-              },
-              {
-                "label": "Ich suche Unterstützung zu Innovation, Transfer und Anwendungsmöglichkeiten meiner Forschung, z. B. Patente, Ausgründungen, Transfer- oder Kooperationsmöglichkeiten.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["i"]},
-                "children": []
-              },
-              {
-                "label": "Ich möchte Diversity, Equity & Inclusion (DEI) stärker in meiner Forschung berücksichtigen und/oder suche Unterstützung bei der Integration entsprechender Aspekte in Drittmittelanträge.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["dei"]},
-                "children": []
-              },
-              {
-                "label": "Ich suche Informationen und Unterstützung rund um Publikationen, z. B. Open Access, Bibliometrie, Forschungsdatenmanagement oder Finanzierungsmöglichkeiten.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["zb"]},
-                "children": []
-              }
-            ]
-          },
-          {
-            "label": "Ich suche Angebote zur Unterstützung bei administrativen Aufgaben.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich suche IT-Unterstützung.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["its"]},
-                "children": []
-              },
-              {
-                "label": "Ich suche Unterstützung bei grafischer Gestaltung und Drucksachen.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["m-sg"]},
-                "children": []
-              },
-              {
-                "label": "Ich habe Fragen zu Verträgen oder administrativen Abläufen.",
-                "color": "#adbde3",
-                "selection": {"type": "ids", "values": ["p-b"]},
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-
-      {
-        "label": "Ich möchte mich vernetzen und austauschen.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "Ich möchte mich mit anderen Betreuenden vernetzen.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["austausch-b"]},
-            "children": []
-          },
-          {
-            "label": "Ich interessiere mich für wissenschaftliche oder fachliche Netzwerke am FZJ.",
-            "color": "#adbde3",
-            "selection": {"type": "topic", "values": ["Netzwerke"]},
-            "children": []
-          },
-          {
-            "label": "Ich suche themen- oder zielgruppenspezifische Netzwerke oder Communities.",
-            "color": "#adbde3",
-            "selection": {"type": "ids", "values": ["austausch-b"]},
-            "children": []
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "gb",
+                "sozialberatung",
+                "bfc"
+              ]
+            }
           }
         ]
       }
-    ];
+    ]
+  },
+  {
+    "label": "Ich suche Unterstützung bei Konflikten oder schwierigen Situationen.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "Ich suche eine Einschätzung zu Fragen der guten wissenschaftlichen Praxis oder möchte einen möglichen Verstoß melden.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "ombud"
+          ]
+        }
+      },
+      {
+        "label": "Ich habe Fragen zu Diskriminierung, sexueller Belästigung oder entsprechenden Vorwürfen.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich möchte mich über eine mögliche Diskriminierung und/oder sexuelle Belästigung offiziell beschweren.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "agg"
+              ]
+            }
+          },
+          {
+            "label": "In meinem Team gibt es einen Vorwurf von Diskriminierung und/oder sexueller Belästigung, und ich suche Unterstützung.",
+            "color": "#adbde3",
+            "children": [
+              {
+                "label": "Ich möchte eine vertrauliche Erstberatung zur Einordnung der Situation und zu möglichen nächsten Schritten.",
+                "color": "#adbde3",
+                "children": [],
+                "selection": {
+                  "type": "ids",
+                  "values": [
+                    "sozialberatung"
+                  ]
+                }
+              },
+              {
+                "label": "Ich suche Unterstützung im Umgang mit dem Vorwurf und gegebenenfalls bei einer Klärung oder Vermittlung im Team.",
+                "color": "#adbde3",
+                "children": [],
+                "selection": {
+                  "type": "ids",
+                  "values": [
+                    "gb"
+                  ]
+                }
+              },
+              {
+                "label": "Ich möchte mich zu institutionellen Handlungsmöglichkeiten und unterstützenden Maßnahmen im Teamkontext beraten lassen.",
+                "color": "#adbde3",
+                "children": [],
+                "selection": {
+                  "type": "ids",
+                  "values": [
+                    "bfc"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Ich erlebe Schwierigkeiten in der Betreuung oder Kommunikation mit meiner:m Promovierenden.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "judocs-beratung",
+            "judocs-betreuende"
+          ]
+        }
+      },
+      {
+        "label": "Ich habe regelwidriges oder fragwürdiges Verhalten beobachtet oder erlebt und suche Beratung mit der Möglichkeit einer rechtlichen Einschätzung.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich möchte einen Sachverhalt anonym melden.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "compliance"
+              ]
+            }
+          },
+          {
+            "label": "Ich möchte vertraulich beraten werden, mit der Möglichkeit einer formalen Prüfung oder Ermittlung, z. B. bei Korruptionsverdacht oder Verstößen gegen interne Richtlinien.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "compliance"
+              ]
+            }
+          },
+          {
+            "label": "Ich möchte Beratung und Unterstützung durch den Betriebsrat erhalten, gegebenenfalls auch zur Klärung oder Vermittlung in einem Konflikt.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "br"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Ich suche Informationen und Unterstützung zu besonderen Lebenssituationen.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "Ich suche Informationen für Mitarbeitende mit Care-Verantwortung, z. B. für Kinder oder pflegebedürftige Angehörige.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "bfc"
+          ]
+        }
+      },
+      {
+        "label": "Ich suche Unterstützung für internationale Mitarbeitende am FZJ, z. B. zu aufenthaltsrechtlichen, sozialrechtlichen oder steuerrechtlichen Fragen.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "international"
+          ]
+        }
+      },
+      {
+        "label": "Ich suche Unterstützung für Mitarbeitende mit besonderen gesundheitlichen Bedarfen.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "sbv",
+            "sozialberatung"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "label": "Ich möchte meine Betreuungskompetenzen weiterentwickeln.",
+    "color": "#adbde3",
+    "children": [],
+    "selection": {
+      "type": "ids",
+      "values": [
+        "judocs-betreuende"
+      ]
+    }
+  },
+  {
+    "label": "Ich suche zentrale Unterstützungsangebote und Services des FZJ für den Forschungsalltag oder für administrative Aufgaben.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "Ich suche Angebote zur Unterstützung im Forschungsalltag.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich suche Informationen und Unterstützung zu nationalen und internationalen Kooperationen, z. B. Anbahnung, Partnerstrukturen oder formale Rahmenbedingungen.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "nib"
+              ]
+            }
+          },
+          {
+            "label": "Ich suche Informationen zu Mobilitäts- und Förderprogrammen für Early Career Researchers in meinem Team, z. B. Reisen, Austausch, Stipendien oder Preise.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "mobilitaet"
+              ]
+            }
+          },
+          {
+            "label": "Ich suche Unterstützung zu Innovation, Transfer und Anwendungsmöglichkeiten meiner Forschung, z. B. Patente, Ausgründungen, Transfer- oder Kooperationsmöglichkeiten.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "i"
+              ]
+            }
+          },
+          {
+            "label": "Ich möchte Diversity, Equity & Inclusion (DEI) stärker in meiner Forschung berücksichtigen und/oder suche Unterstützung bei der Integration entsprechender Aspekte in Drittmittelanträge.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "dei"
+              ]
+            }
+          },
+          {
+            "label": "Ich suche Informationen und Unterstützung rund um Publikationen, z. B. Open Access, Bibliometrie, Forschungsdatenmanagement oder Finanzierungsmöglichkeiten.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "zb"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "Ich suche Angebote zur Unterstützung bei administrativen Aufgaben.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich suche IT-Unterstützung.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "its",
+                "dokms"
+              ]
+            }
+          },
+          {
+            "label": "Ich suche Unterstützung bei grafischer Gestaltung und Drucksachen.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "m-sg"
+              ]
+            }
+          },
+          {
+            "label": "Ich habe Fragen zu Verträgen oder administrativen Abläufen.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "p-b"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Ich möchte mich vernetzen und austauschen.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "Ich möchte mich mit anderen Betreuenden vernetzen.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "austausch-b"
+          ]
+        }
+      },
+      {
+        "label": "Ich interessiere mich für wissenschaftliche oder fachliche Netzwerke am FZJ.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "topic",
+          "values": [
+            "Netzwerke"
+          ]
+        }
+      },
+      {
+        "label": "Ich suche themen- oder zielgruppenspezifische Netzwerke oder Communities.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "austausch-b"
+          ]
+        }
+      }
+    ]
+  }
+];
 
     const root = document.getElementById('tree-root');
     const themeBtn = document.getElementById('themeToggle');
