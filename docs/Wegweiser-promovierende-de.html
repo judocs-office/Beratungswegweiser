@@ -60,7 +60,7 @@
 #decision-view p.small{
       margin:0 0 14px 0;
       color:var(--muted);
-      font-size:13px;
+      font-size:16px;
     }
 #decision-view .tree{
       display:flex;
@@ -714,6 +714,26 @@
     display: none;
 }
 </style>
+<style id="wegweiser-visual-design">
+/* wegweiser-settings:eyJCYWNrZ3JvdW5kIjotMSwiU3VyZmFjZSI6LTEsIlRleHQiOi0xNjExOTI4NiwiQWNjZW50IjotMTY2MzA0MjEsIk5vZGUiOi04NTQ1MzYsIkRhcmtCYWNrZ3JvdW5kIjotMTU3ODgyNTIsIkRhcmtTdXJmYWNlIjotMTYwNTE2ODAsIkRhcmtUZXh0IjotMTkwNjQ0OCwiRGFya0FjY2VudCI6LTEwNDQzMjcwLCJEYXJrTm9kZSI6LTE0OTMxOTEwLCJGb250IjowLCJGb250U2l6ZSI6MTYsIkhlYWRpbmdTaXplIjoyNiwiTGluZUhlaWdodCI6MTUwLCJXaWR0aCI6OTgwLCJQYWdlUGFkZGluZyI6NDAsIlBhZGRpbmciOjE4LCJSYWRpdXMiOjEwLCJTaGFkb3ciOnRydWUsIk5vZGVQYWRkaW5nIjoxMCwiTm9kZUdhcCI6NiwiTm9kZVJhZGl1cyI6OCwiQm9yZGVyV2lkdGgiOjEsIlJlZHVjZU1vdGlvbiI6ZmFsc2UsIlNob3dIb21lQnV0dG9uIjp0cnVlLCJTaG93VGhlbWVCdXR0b24iOmZhbHNlfQ== */
+#decision-view { --bg:#FFFFFF; --card:#FFFFFF; --accent:#023D6B; --muted:#0A0A0A; --vd-text:#0A0A0A; --vd-node:#F2F5F8; --custom-main-font:system-ui,sans-serif; }
+#decision-view.dark { --bg:#0F1724; --card:#0B1220; --accent:#60A5FA; --muted:#E2E8F0; --vd-text:#E2E8F0; --vd-node:#1C283A; }
+#decision-view, #decision-view.dark { background:var(--bg); color:var(--vd-text); font-family:system-ui,sans-serif; font-size:16px; line-height:1.5; padding:40px; }
+#decision-view .card { box-sizing:border-box; width:980px; max-width:100%; padding:18px; border-radius:10px; background:var(--card); border-top-color:var(--accent); box-shadow:0 8px 30px rgba(0,0,0,.18); }
+#decision-view h1, #decision-view.dark h1 { color:var(--accent); font-family:system-ui,sans-serif; font-size:26px; }
+#decision-view .node, #decision-view.dark .node { background:var(--vd-node); color:var(--vd-text); padding:10px; margin-bottom:6px; border:1px solid var(--accent); border-radius:8px; font-family:system-ui,sans-serif; font-size:16px; }
+#decision-view .node:hover, #decision-view.dark .node:hover { border-color:var(--accent); filter:brightness(.94); }
+#decision-view .node:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+#decision-view #homeButton { display:inline-flex !important; right:12px; }
+#decision-view #themeToggle { display:none !important; }
+
+#decision-view { --accent:#023D6B; --bg:#FFFFFF; --card:#FFFFFF; --muted:#0A0A0A; --btn-bg:#F2F5F8; --btn-color:#0A0A0A; color:#0A0A0A; font-family:system-ui,sans-serif; }
+#decision-view.dark { --accent:#60A5FA; --bg:#0F1724; --card:#0B1220; --muted:#E2E8F0; --btn-bg:#1C283A; --btn-color:#E2E8F0; color:#E2E8F0; }
+#decision-view .card { width:980px; max-width:100%; padding:18px; border-radius:10px; background:var(--card); }
+#decision-view h1 { color:var(--accent); font-family:system-ui,sans-serif; font-size:26px; }
+#decision-view .node, #decision-view.dark .node { background:var(--btn-bg) !important; color:var(--btn-color) !important; padding:10px; margin-bottom:6px; border-radius:8px; border-width:1px; font-size:16px; }
+#decision-view.dark .node:hover { background:var(--btn-bg) !important; }
+</style>
 </head>
 <body>
 <section id="decision-view">
@@ -738,14 +758,7 @@
 <line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line>
 </svg>
 </button>
-<p class="small">
-      Nutzen Sie den nachfolgenden Wegweiser, um die verfügbaren
-      Beratungs- und Unterstützungsangebote zu filtern, oder
-      verschaffen Sie sich weiter unten einen Überblick über die hier
-      gelisteten Angebote für Betreuende und Promovierende am FZJ.
-      Bitte beachten Sie, dass weitere Informationen und zusätzliche
-      Angebote im FZJ-Intranet verfügbar sind.
-    </p>
+<p class="small">Nutzen Sie den nachfolgenden Wegweiser, um die verfügbaren Beratungs- und Unterstützungsangebote zu filtern. Bitte beachten Sie, dass weitere Informationen und zusätzliche Angebote im FZJ-Intranet verfügbar sind.</p>
 <div class="progress-wrapper">
 <div aria-label="Fortschritt im Beratungswegweiser" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-track" id="progressBar" role="progressbar">
 <div class="progress-fill" id="progressFill"></div>
@@ -849,411 +862,349 @@
 <script>
 
     const treeData = [
+  {
+    "label": "Ich möchte mein Wohlbefinden stärken oder Unterstützung in einer belastenden Situation finden.",
+    "color": "#adbde3",
+    "children": [
       {
-        "label": "Ich möchte mein Wohlbefinden stärken oder Unterstützung in einer belastenden Situation finden.",
+        "label": "Ich möchte mein allgemeines Wohlbefinden stärken.",
         "color": "#adbde3",
         "children": [
           {
-            "label": "Ich möchte mein allgemeines Wohlbefinden stärken.",
+            "label": "Ich möchte mich zu Stressbewältigung und gesunder Ernährung informieren.",
             "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich möchte mich zu Stressbewältigung und gesunder Ernährung informieren.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "sozialberatung"
-                  ]
-                }
-              },
-              {
-                "label": "Ich möchte soziale Aktivitäten kennenlernen oder mich beteiligen.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "austausch-p"
-                  ]
-                }
-              },
-              {
-                "label": "Ich möchte durch Bewegung oder Sport mein Wohlbefinden stärken.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "topic",
-                  "values": [
-                    "Sport"
-                  ]
-                }
-              }
-            ]
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "sozialberatung"
+              ]
+            }
           },
           {
-            "label": "Ich befinde mich in einer belastenden persönlichen Situation und suche Unterstützung.",
+            "label": "Ich möchte soziale Aktivitäten kennenlernen oder mich beteiligen.",
             "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich möchte Stress reduzieren oder Unterstützung für meine mentale Gesundheit erhalten.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "sozialberatung"
-                  ]
-                }
-              },
-              {
-                "label": "Ich habe Diskriminierung erlebt oder beobachtet und suche Unterstützung.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "sozialberatung",
-                    "gb"
-                  ]
-                }
-              },
-              {
-                "label": "Ich habe sexuelle Belästigung erlebt oder beobachtet und suche Unterstützung.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "sozialberatung",
-                    "gb"
-                  ]
-                }
-              },
-              {
-                "label": "Ich möchte mein Konsumverhalten reflektieren oder mich dazu beraten lassen.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "sozialberatung"
-                  ]
-                }
-              },
-              {
-                "label": "Ich fühle mich einsam oder isoliert und suche Unterstützung.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "sozialberatung"
-                  ]
-                }
-              }
-            ]
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "austausch-p"
+              ]
+            }
+          },
+          {
+            "label": "Ich möchte durch Bewegung oder Sport mein Wohlbefinden stärken.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "topic",
+              "values": [
+                "Sport"
+              ]
+            }
           }
         ]
       },
       {
-        "label": "Ich benötige Unterstützung in einer Konfliktsituation.",
+        "label": "Ich befinde mich in einer belastenden persönlichen Situation und suche Unterstützung.",
         "color": "#adbde3",
         "children": [
           {
-            "label": "Ich möchte einen möglichen Verstoß gegen die gute wissenschaftliche Praxis melden.",
+            "label": "Ich möchte Stress reduzieren oder Unterstützung für meine mentale Gesundheit erhalten.",
             "color": "#adbde3",
             "children": [],
             "selection": {
               "type": "ids",
               "values": [
-                "ombud"
+                "sozialberatung"
               ]
             }
           },
           {
-            "label": "Ich möchte einen anonymen Hinweis oder eine Meldung abgeben.",
+            "label": "Ich habe Diskriminierung erlebt oder beobachtet und suche Unterstützung.",
             "color": "#adbde3",
             "children": [],
             "selection": {
               "type": "ids",
               "values": [
-                "compliance"
-              ]
-            }
-          },
-          {
-            "label": "Ich habe Schwierigkeiten (in der Kommunikation) mit meiner Betreuungsperson.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "judocs-beratung"
-              ]
-            }
-          },
-          {
-            "label": "Ich möchte mich über eine mögliche Diskriminierung und/oder sexuelle Belästigung offiziell beschweren.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "agg"
-              ]
-            }
-          },
-          {
-            "label": "Ich suche Beratung mit der Möglichkeit einer rechtlichen Einschätzung.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich habe Diskriminierung erlebt oder beobachtet.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "gb",
-                    "sozialberatung"
-                  ]
-                }
-              },
-              {
-                "label": "Ich habe sexuelle Belästigung erlebt oder beobachtet.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "gb",
-                    "sozialberatung"
-                  ]
-                }
-              },
-              {
-                "label": "Ich habe Regelverstöße oder fragwürdiges Verhalten beobachtet, z. B. einen Korruptionsverdacht oder einen Verstoß gegen interne Richtlinien.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "compliance",
-                    "br"
-                  ]
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Ich befinde mich in einer besonderen Lebenssituation.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "Ich trage Care-Verantwortung, z. B. für Kinder oder pflegebedürftige Angehörige.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "bfc"
-              ]
-            }
-          },
-          {
-            "label": "Ich komme aus dem Ausland und suche Unterstützung bei administrativen Aufgaben.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "international"
-              ]
-            }
-          },
-          {
-            "label": "Ich habe besondere gesundheitliche Bedarfe.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "sbv",
                 "sozialberatung",
-                "p-m"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "label": "Ich möchte meine Karriere aktiv gestalten.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "Ich möchte meine Karriere während der Promotion aktiv gestalten.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich suche Unterstützung bei der Finanzierung eines Forschungs- oder Auslandsaufenthalts.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "mobilitaet"
-                  ]
-                }
-              },
-              {
-                "label": "Ich interessiere mich für Selbstständigkeit oder Innovation, z. B. Start-ups oder Spin-offs.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "i"
-                  ]
-                }
-              },
-              {
-                "label": "Ich wünsche mir individuelle Karriereberatung.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "cc"
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            "label": "Ich möchte mich am Ende der Promotion auf den nächsten Karriereschritt vorbereiten.",
-            "color": "#adbde3",
-            "children": [
-              {
-                "label": "Ich interessiere mich für Selbstständigkeit oder Innovation, z. B. Start-ups oder Spin-offs.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "i"
-                  ]
-                }
-              },
-              {
-                "label": "Ich wünsche mir individuelle Karriereberatung.",
-                "color": "#adbde3",
-                "children": [],
-                "selection": {
-                  "type": "ids",
-                  "values": [
-                    "cc"
-                  ]
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Ich suche zentrale Unterstützungsangebote und Services für den Forschungsalltag, z. B. zu Themen wie Posterdruck oder IT Fragen.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "Ich habe Fragen zu meinem Vertrag oder zu administrativen Abläufen.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "p-b"
+                "gb"
               ]
             }
           },
           {
-            "label": "Ich brauche technische Unterstützung.",
+            "label": "Ich habe sexuelle Belästigung erlebt oder beobachtet und suche Unterstützung.",
             "color": "#adbde3",
             "children": [],
             "selection": {
               "type": "ids",
               "values": [
-                "its",
-                "dokms"
+                "sozialberatung",
+                "gb"
               ]
             }
           },
           {
-            "label": "Ich suche Unterstützung bei Literaturrecherche oder Informationsmanagement.",
+            "label": "Ich möchte mein Konsumverhalten reflektieren oder mich dazu beraten lassen.",
             "color": "#adbde3",
             "children": [],
             "selection": {
               "type": "ids",
               "values": [
-                "zb"
+                "sozialberatung"
               ]
             }
           },
           {
-            "label": "Ich möchte Unterstützung bei Druck oder grafischer Gestaltung.",
+            "label": "Ich fühle mich einsam oder isoliert und suche Unterstützung.",
             "color": "#adbde3",
             "children": [],
             "selection": {
               "type": "ids",
               "values": [
-                "m-sg"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "label": "Ich möchte mich vernetzen und austauschen.",
-        "color": "#adbde3",
-        "children": [
-          {
-            "label": "Ich möchte mich mit anderen Promovierenden vernetzen.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "austausch-p"
-              ]
-            }
-          },
-          {
-            "label": "Ich möchte mich aktiv engagieren.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "austausch-p"
-              ]
-            }
-          },
-          {
-            "label": "Ich suche fachliche oder überfachliche Netzwerke oder Communities am FZJ zu speziellen Themen oder Interessen.",
-            "color": "#adbde3",
-            "children": [],
-            "selection": {
-              "type": "ids",
-              "values": [
-                "austausch-p"
+                "sozialberatung"
               ]
             }
           }
         ]
       }
-    ];
+    ]
+  },
+  {
+    "label": "Ich benötige Unterstützung in einer Konfliktsituation.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "Ich möchte einen möglichen Verstoß gegen die gute wissenschaftliche Praxis melden.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "ombud"
+          ]
+        }
+      },
+      {
+        "label": "Ich möchte einen anonymen Hinweis oder eine Meldung zu Compliance-Verstößen (z. B. Straftaten, Korruption, Verletzungen interner Regeln) abgeben.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "compliance"
+          ]
+        }
+      },
+      {
+        "label": "Ich habe Schwierigkeiten (in der Kommunikation) mit meiner Betreuungsperson.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "judocs-beratung"
+          ]
+        }
+      },
+      {
+        "label": "Ich möchte mich über eine mögliche Diskriminierung und/oder sexuelle Belästigung offiziell beschweren.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "a"
+          ]
+        }
+      },
+      {
+        "label": "Ich suche Beratung mit der Möglichkeit einer rechtlichen Einschätzung.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich habe Diskriminierung erlebt oder beobachtet.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "gb",
+                "sozialberatung"
+              ]
+            }
+          },
+          {
+            "label": "Ich habe sexuelle Belästigung erlebt oder beobachtet.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "gb",
+                "sozialberatung"
+              ]
+            }
+          },
+          {
+            "label": "Ich habe Regelverstöße oder fragwürdiges Verhalten beobachtet, z. B. einen Korruptionsverdacht oder einen Verstoß gegen interne Richtlinien.",
+            "color": "#adbde3",
+            "children": [],
+            "selection": {
+              "type": "ids",
+              "values": [
+                "compliance",
+                "br"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Ich befinde mich in einer besonderen Lebenssituation.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "Ich trage Care-Verantwortung, z. B. für Kinder oder pflegebedürftige Angehörige.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "bfc"
+          ]
+        }
+      },
+      {
+        "label": "Ich komme aus dem Ausland und suche Unterstützung bei administrativen Aufgaben.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "international"
+          ]
+        }
+      },
+      {
+        "label": "Ich habe besondere gesundheitliche Bedarfe.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "sbv",
+            "sozialberatung",
+            "p-m"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "label": "Ich möchte meine Karriere aktiv gestalten.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "Ich suche Unterstützung bei der Finanzierung eines Forschungs- oder Auslandsaufenthalts währrend meiner Promotion.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "mobilitaet"
+          ]
+        }
+      },
+      {
+        "label": "Ich interessiere mich für Innovation und Entrepreneurship, z. B. Start-ups oder Spin-offs.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "i"
+          ]
+        }
+      },
+      {
+        "label": "Ich wünsche mir individuelle Karriereberatung.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "cc"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "label": "Ich suche zentrale Unterstützungsangebote und Services für den Forschungsalltag, z. B. zu Themen wie Posterdruck oder IT Fragen.",
+    "color": "#adbde3",
+    "children": [
+      {
+        "label": "Ich habe Fragen zu meinem Vertrag oder zu administrativen Abläufen.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "p-b"
+          ]
+        }
+      },
+      {
+        "label": "Ich brauche technische Unterstützung.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "its",
+            "dokms"
+          ]
+        }
+      },
+      {
+        "label": "Ich suche Unterstützung bei Literaturrecherche oder Informationsmanagement.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "zb"
+          ]
+        }
+      },
+      {
+        "label": "Ich möchte Unterstützung bei Druck oder grafischer Gestaltung.",
+        "color": "#adbde3",
+        "children": [],
+        "selection": {
+          "type": "ids",
+          "values": [
+            "m-sg"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "label": "Ich möchte mich vernetzen und austauschen.",
+    "color": "#adbde3",
+    "children": [],
+    "selection": {
+      "type": "ids",
+      "values": [
+        "austausch-p"
+      ]
+    }
+  }
+];
 
 
     const root = document.getElementById('tree-root');
@@ -1629,7 +1580,7 @@ const FILTER_LABELS = {
 
 const angebote = [
   {
-    "id": "agg",
+    "id": "a",
     "title": "AGG-Beschwerdestelle",
     "zielgruppe": [
       "Betreuende",

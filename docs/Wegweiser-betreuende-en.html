@@ -60,7 +60,7 @@
 #decision-view p.small{
       margin:0 0 14px 0;
       color:var(--muted);
-      font-size:13px;
+      font-size:16px;
     }
 #decision-view .tree{
       display:flex;
@@ -714,11 +714,31 @@
     display: none;
 }
 </style>
+<style id="wegweiser-visual-design">
+/* wegweiser-settings:eyJCYWNrZ3JvdW5kIjotMSwiU3VyZmFjZSI6LTEsIlRleHQiOi0xNjExOTI4NiwiQWNjZW50IjotMTY2MzA0MjEsIk5vZGUiOi04NTQ1MzYsIkRhcmtCYWNrZ3JvdW5kIjotMTU3ODgyNTIsIkRhcmtTdXJmYWNlIjotMTYwNTE2ODAsIkRhcmtUZXh0IjotMTkwNjQ0OCwiRGFya0FjY2VudCI6LTEwNDQzMjcwLCJEYXJrTm9kZSI6LTE0OTMxOTEwLCJGb250IjowLCJGb250U2l6ZSI6MTYsIkhlYWRpbmdTaXplIjoyNiwiTGluZUhlaWdodCI6MTUwLCJXaWR0aCI6OTgwLCJQYWdlUGFkZGluZyI6NDAsIlBhZGRpbmciOjE4LCJSYWRpdXMiOjEwLCJTaGFkb3ciOnRydWUsIk5vZGVQYWRkaW5nIjoxMCwiTm9kZUdhcCI6NiwiTm9kZVJhZGl1cyI6OCwiQm9yZGVyV2lkdGgiOjEsIlJlZHVjZU1vdGlvbiI6ZmFsc2UsIlNob3dIb21lQnV0dG9uIjp0cnVlLCJTaG93VGhlbWVCdXR0b24iOmZhbHNlfQ== */
+#decision-view { --bg:#FFFFFF; --card:#FFFFFF; --accent:#023D6B; --muted:#0A0A0A; --vd-text:#0A0A0A; --vd-node:#F2F5F8; --custom-main-font:system-ui,sans-serif; }
+#decision-view.dark { --bg:#0F1724; --card:#0B1220; --accent:#60A5FA; --muted:#E2E8F0; --vd-text:#E2E8F0; --vd-node:#1C283A; }
+#decision-view, #decision-view.dark { background:var(--bg); color:var(--vd-text); font-family:system-ui,sans-serif; font-size:16px; line-height:1.5; padding:40px; }
+#decision-view .card { box-sizing:border-box; width:980px; max-width:100%; padding:18px; border-radius:10px; background:var(--card); border-top-color:var(--accent); box-shadow:0 8px 30px rgba(0,0,0,.18); }
+#decision-view h1, #decision-view.dark h1 { color:var(--accent); font-family:system-ui,sans-serif; font-size:26px; }
+#decision-view .node, #decision-view.dark .node { background:var(--vd-node); color:var(--vd-text); padding:10px; margin-bottom:6px; border:1px solid var(--accent); border-radius:8px; font-family:system-ui,sans-serif; font-size:16px; }
+#decision-view .node:hover, #decision-view.dark .node:hover { border-color:var(--accent); filter:brightness(.94); }
+#decision-view .node:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+#decision-view #homeButton { display:inline-flex !important; right:12px; }
+#decision-view #themeToggle { display:none !important; }
+
+#decision-view { --accent:#023D6B; --bg:#FFFFFF; --card:#FFFFFF; --muted:#0A0A0A; --btn-bg:#F2F5F8; --btn-color:#0A0A0A; color:#0A0A0A; font-family:system-ui,sans-serif; }
+#decision-view.dark { --accent:#60A5FA; --bg:#0F1724; --card:#0B1220; --muted:#E2E8F0; --btn-bg:#1C283A; --btn-color:#E2E8F0; color:#E2E8F0; }
+#decision-view .card { width:980px; max-width:100%; padding:18px; border-radius:10px; background:var(--card); }
+#decision-view h1 { color:var(--accent); font-family:system-ui,sans-serif; font-size:26px; }
+#decision-view .node, #decision-view.dark .node { background:var(--btn-bg) !important; color:var(--btn-color) !important; padding:10px; margin-bottom:6px; border-radius:8px; border-width:1px; font-size:16px; }
+#decision-view.dark .node:hover { background:var(--btn-bg) !important; }
+</style>
 </head>
 <body>
 <section id="decision-view" lang="en">
 <main class="card">
-<h1 tabindex="-1">Guide to Services and Support for Supervisors at FZJ</h1>
+<h1 tabindex="-1">Guide to Services and Support for Supervisors of Doctoral Researchers at FZJ</h1>
 <button aria-label="Back to overview" id="homeButton" type="button">
 <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -738,7 +758,7 @@
 <line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line>
 </svg>
 </button>
-<p class="small">Use the guide below to filter the available services and support options, or browse the overview below. Please note that further information and additional services are available on the FZJ intranet.</p>
+<p class="small">Use the guide below to filter the available services and support options. Please note that further information and additional services are available on the FZJ intranet.</p>
 <div class="progress-wrapper">
 <div aria-label="Progress through the guide" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-track" id="progressBar" role="progressbar">
 <div class="progress-fill" id="progressFill"></div>
@@ -943,7 +963,7 @@
             "selection": {
               "type": "ids",
               "values": [
-                "agg"
+                "a"
               ]
             }
           },
@@ -995,8 +1015,7 @@
         "selection": {
           "type": "ids",
           "values": [
-            "judocs-counselling",
-            "judocs-supervisors"
+            "judocs-counselling"
           ]
         }
       },
@@ -1203,41 +1222,13 @@
   {
     "label": "I would like to network and exchange ideas.",
     "color": "#adbde3",
-    "children": [
-      {
-        "label": "I would like to network with other supervisors.",
-        "color": "#adbde3",
-        "children": [],
-        "selection": {
-          "type": "ids",
-          "values": [
-            "exchange-b"
-          ]
-        }
-      },
-      {
-        "label": "I'm interested in academic or subject-specific networks at FZJ.",
-        "color": "#adbde3",
-        "children": [],
-        "selection": {
-          "type": "topic",
-          "values": [
-            "Networks"
-          ]
-        }
-      },
-      {
-        "label": "I'm looking for topic- or target-group-specific networks or communities.",
-        "color": "#adbde3",
-        "children": [],
-        "selection": {
-          "type": "ids",
-          "values": [
-            "exchange-b"
-          ]
-        }
-      }
-    ]
+    "children": [],
+    "selection": {
+      "type": "ids",
+      "values": [
+        "exchange-b"
+      ]
+    }
   }
 ];
 
@@ -1615,7 +1606,7 @@ const FILTER_LABELS = {
 
 const angebote = [
   {
-    "id": "agg",
+    "id": "a",
     "title": "AGG Complaints Office (Law, R)",
     "zielgruppe": [
       "Supervisors",
