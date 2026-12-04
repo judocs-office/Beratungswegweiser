@@ -1,0 +1,2292 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Beratungswegweiser – Wegweiser und Angebote</title>
+<style>
+#decision-view{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --accent:#023d6b;
+      --muted:#555;
+      --radius:10px;
+      --transition:300ms cubic-bezier(.2,.9,.25,1);
+      --btn-bg:#ddd;
+      --btn-color:#000;
+      --custom-main-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    }
+#decision-view.dark{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#60a5fa;
+      --muted:#98a0b3;
+      --btn-bg:#333;
+      --btn-color:#fff;
+      --progress-bg:#1f2a3d;
+      --progress-fill:#60a5fa;
+    }
+#decision-view *, #decision-view *::before, #decision-view *::after{
+      box-sizing:border-box;
+    }
+#decision-view{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+}
+#decision-view{
+      background:var(--bg);
+      color:#0a0a0a;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      transition:background 0.3s, color 0.3s;
+    }
+#decision-view .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      position:relative;
+      transition:border-color 400ms ease;
+    }
+#decision-view h1{
+      padding:0 90px 0 0;
+      border-bottom:3px solid transparent;
+      margin:0;
+      color:#023d6b;
+      font-family:var(--custom-main-font);
+      font-size:26px;
+      text-transform:none;
+    }
+#decision-view p.small{
+      margin:0 0 14px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+#decision-view .tree{
+      display:flex;
+      gap:20px;
+    }
+#decision-view .tree-panel{
+      flex:1;
+    }
+#decision-view .progress-wrapper{
+      margin-top:14px;
+      margin-bottom:10px;
+    }
+#decision-view .progress-track{
+      height:10px;
+      background:#e5e7eb;
+      border-radius:999px;
+      overflow:hidden;
+      box-shadow:inset 0 1px 2px rgba(0,0,0,0.06);
+    }
+#decision-view .progress-fill{
+      height:100%;
+      width:0%;
+      background:linear-gradient(
+        90deg,
+        rgba(2,61,107,0.95),
+        rgba(2,61,107,0.7)
+      );
+      border-radius:999px;
+      transition:width 1000ms cubic-bezier(0.4,0,0.2,1);
+      box-shadow:
+        0 0 18px rgba(2,61,107,0.55),
+        0 0 6px rgba(2,61,107,0.35);
+      animation:progressPulse 3.6s ease-in-out infinite;
+    }
+@keyframes progressPulse{
+      0%,
+      100%{
+        box-shadow:
+          0 0 18px rgba(2,61,107,0.55),
+          0 0 6px rgba(2,61,107,0.35);
+      }
+
+      50%{
+        box-shadow:
+          0 0 32px rgba(2,61,107,0.85),
+          0 0 14px rgba(2,61,107,0.55);
+      }
+    }
+#decision-view.dark .progress-track{
+      background:var(--progress-bg);
+      box-shadow:inset 0 1px 2px rgba(0,0,0,0.35);
+    }
+#decision-view.dark .progress-fill{
+      background:linear-gradient(
+        90deg,
+        rgba(96,165,250,0.95),
+        rgba(96,165,250,0.7)
+      );
+      box-shadow:
+        0 0 24px rgba(96,165,250,0.7),
+        0 0 8px rgba(96,165,250,0.45);
+      animation-name:progressPulseDark;
+      transition:width 1000ms cubic-bezier(0.4,0,0.2,1);
+    }
+@keyframes progressPulseDark{
+      0%,
+      100%{
+        box-shadow:
+          0 0 24px rgba(96,165,250,0.7),
+          0 0 8px rgba(96,165,250,0.45);
+      }
+
+      50%{
+        box-shadow:
+          0 0 44px rgba(96,165,250,1),
+          0 0 18px rgba(96,165,250,0.75);
+      }
+    }
+@keyframes slideInFromRight{
+      from{
+        opacity:0;
+        transform:translateX(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+@keyframes slideInFromLeft{
+      from{
+        opacity:0;
+        transform:translateX(-30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+#decision-view .slide-from-right{
+      animation:slideInFromRight 0.35s
+        cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+    }
+#decision-view .slide-from-left{
+      animation:slideInFromLeft 0.35s
+        cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+    }
+@media (prefers-reduced-motion: reduce){#decision-view *, #decision-view *::before, #decision-view *::after{
+        animation-duration:0.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:0.01ms !important;
+        scroll-behavior:auto !important;
+      }}
+#decision-view.dark h1{
+      color:#adbde3;
+    }
+#decision-view .node{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      width:100%;
+      padding:8px 10px;
+      margin-bottom:6px;
+      border:1px solid transparent;
+      border-radius:8px;
+      background:rgba(2,61,107,0.05);
+      color:#0a0a0a;
+      font:inherit;
+      font-size:inherit;
+      text-align:left;
+      text-decoration:none;
+      cursor:pointer;
+      user-select:none;
+      transition:
+        background var(--transition),
+        transform var(--transition),
+        box-shadow 400ms ease;
+      position:relative;
+    }
+#decision-view button.node:not(.back-node){
+      padding-right:38px;
+    }
+#decision-view .node:hover{
+      transform:translateY(-2px);
+      background:rgba(2,61,107,0.1);
+      color:inherit;
+      text-decoration:none;
+    }
+#decision-view .node::after{
+      content:"";
+      position:absolute;
+      right:12px;
+      top:50%;
+      transform:translateY(-50%) translateX(4px);
+      width:16px;
+      height:16px;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23023d6b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'%3E%3C/polyline%3E%3C/svg%3E")
+        center/contain no-repeat;
+      opacity:0;
+      transition:opacity 200ms ease, transform 200ms ease;
+      pointer-events:none;
+    }
+#decision-view.dark .node::after{
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'%3E%3C/polyline%3E%3C/svg%3E")
+        center/contain no-repeat;
+    }
+#decision-view button.node:not(.back-node):hover::after, #decision-view button.node:not(.back-node):focus-visible::after{
+      opacity:1;
+      transform:translateY(-50%) translateX(0);
+    }
+#decision-view .back-node::after, #decision-view a.node::after{
+      display:none;
+    }
+#decision-view .node:focus-visible{
+      outline:3px solid var(--accent);
+      outline-offset:2px;
+    }
+#decision-view .node:focus:not(:focus-visible){
+      outline:none;
+    }
+#decision-view #themeToggle, #decision-view #homeButton{
+      position:absolute;
+      top:12px;
+      width:36px;
+      height:36px;
+      border:none;
+      border-radius:50%;
+      background:var(--btn-bg);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:background 0.3s;
+    }
+#decision-view #themeToggle svg, #decision-view #homeButton svg{
+      width:18px;
+      height:18px;
+      fill:var(--btn-color);
+      stroke:var(--btn-color);
+      transition:fill 0.3s, stroke 0.3s;
+    }
+#decision-view #themeToggle:focus-visible, #decision-view #homeButton:focus-visible{
+      outline:3px solid var(--accent);
+      outline-offset:2px;
+    }
+#decision-view #themeToggle{
+      right:12px;
+    }
+#decision-view #homeButton{
+      right:56px;
+    }
+@media (max-width:600px){#decision-view h1{
+        padding-right:90px;
+        font-size:22px;
+      }}
+#decision-view .sr-only{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+#overview-view{
+  --blue: #023d6b;
+  --light: #adbde3;
+  --grey: #ebebeb;
+  --border: #c8c8c8;
+  --text: #222;
+}
+#overview-view *, #overview-view *::before, #overview-view *::after{
+  box-sizing: border-box;
+}
+#overview-view{
+  margin: 0;
+  background: white;
+  color: var(--text);
+  font: 16px/1.5 Arial, Helvetica, sans-serif;
+}
+#overview-view .beratungswegweiser{
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem;
+}
+#overview-view h2{
+  margin: 0 0 1rem;
+  color: var(--blue);
+  font-size: 1.5rem;
+}
+#overview-view .search-row{
+  margin-bottom: 1rem;
+}
+#overview-view .search-label{
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+#overview-view .search-box{
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  background: white;
+}
+#overview-view .search-box:focus-within{
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+#overview-view .search-symbol{
+  padding: 0 .75rem;
+  color: var(--blue);
+  font-size: 1.2rem;
+}
+#overview-view .search-box input{
+  flex: 1;
+  min-width: 0;
+  padding: .65rem .2rem;
+  border: 0;
+  outline: 0;
+  font: inherit;
+}
+#overview-view .search-clear{
+  padding: .5rem .9rem;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+#overview-view .filter-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+#overview-view .filter{
+  position: relative;
+}
+#overview-view .filter-button{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  min-height: 48px;
+  padding: .7rem .85rem;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+#overview-view .filter-button:hover{
+  border-color: var(--blue);
+}
+#overview-view .filter-button-icon{
+  font-size: .8rem;
+}
+#overview-view .filter-button[aria-expanded="true"] .filter-button-icon{
+  transform: rotate(180deg);
+}
+#overview-view .filter-count{
+  margin-left: auto;
+  padding: 0 .45rem;
+  border-radius: 1rem;
+  background: var(--blue);
+  color: white;
+  font-size: .8rem;
+}
+#overview-view [hidden]{
+  display: none !important;
+}
+#overview-view .filter-panel{
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + .25rem);
+  left: 0;
+  width: 100%;
+  max-height: 350px;
+  overflow-y: auto;
+  padding: .75rem;
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: 0 4px 12px #0002;
+}
+#overview-view .filter-options{
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#overview-view .filter-options legend{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#overview-view .filter-option{
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .45rem .25rem;
+  cursor: pointer;
+}
+#overview-view .filter-option:hover{
+  background: var(--grey);
+}
+#overview-view .filter-option input{
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  margin: .15rem 0 0;
+  accent-color: var(--blue);
+}
+#overview-view .active-filters{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+#overview-view .active-filters:empty{
+  display: none;
+}
+#overview-view .filter-chip{
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 34px;
+  padding: .25rem .6rem;
+  border: 1px solid var(--blue);
+  background: white;
+  color: var(--blue);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+#overview-view .filter-chip:hover{
+  background: var(--blue);
+  color: white;
+}
+#overview-view .result-controls{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-bottom: .75rem;
+  border-bottom: 2px solid var(--blue);
+}
+#overview-view .result-count{
+  margin: 0;
+  font-weight: 700;
+}
+
+#overview-view .results{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+#overview-view .result-item{
+  min-width: 0;
+}
+#overview-view .result-link{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #d5d5d5;
+  background: white;
+  color: var(--blue);
+  text-decoration: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+#overview-view .result-link:hover{
+  border-color: var(--blue);
+  box-shadow: 0 2px 8px #0002;
+}
+#overview-view .result-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+#overview-view .result-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#overview-view .result-content{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: 1;
+  min-height: 5rem;
+  padding: 1rem;
+}
+#overview-view .result-title{
+  font-weight: 700;
+  line-height: 1.35;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+#overview-view .result-link:hover .result-title{
+  text-decoration: underline;
+}
+#overview-view .result-link:hover {
+  outline: 2px solid #023d6b;
+  outline-offset: -2px;
+  box-shadow: 0 5px 14px rgba(2, 61, 107, 0.20);
+}
+#overview-view .result-link:focus-visible {
+  outline: 3px solid #023d6b;
+  outline-offset: 3px;
+  box-shadow: 0 5px 14px rgba(2, 61, 107, 0.20);
+}
+#overview-view .no-results{
+  padding: 1.5rem 0;
+}
+#overview-view button:focus-visible, #overview-view input:focus-visible, #overview-view a:focus-visible{
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {#overview-view .results{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }}
+@media (max-width: 800px) {#overview-view .filter-grid{
+    grid-template-columns: 1fr;
+  }
+#overview-view .filter-panel{
+    position: static;
+    margin-top: .25rem;
+    box-shadow: none;
+  }}
+@media (max-width: 550px) {#overview-view .results{
+    grid-template-columns: 1fr;
+  }}
+@media (max-width: 500px) {#overview-view .beratungswegweiser{
+    padding: .75rem;
+  }
+#overview-view .result-controls{
+    align-items: flex-start;
+    flex-direction: column;
+  }}
+
+[hidden] { display:none !important; }
+#decision-view .leaf-node::after {display:none;}
+#decision-view .leaf-node {padding-right:10px;}
+#decision-view.dark {background:#0f1724;color:#fff;}
+#decision-view.dark .card {color:#fff;}
+#decision-view.dark .node {color:#fff !important;}
+#decision-view.dark .back-node {color:#fff !important;}
+#decision-view.dark p.small {color:#d1d5db;}
+#decision-view.dark .node {background:#1f2a3d !important;}
+#decision-view.dark .node:hover {background:#31425f !important;}
+
+#overview-view .wegweiser-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 1rem;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid #b9d25f;
+  border-radius: 10px;
+  background: #b9d25f;
+  color: #023d6b;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+#overview-view .wegweiser-back-button:hover {
+  background: #ffffff;
+  color: #023d6b;
+}
+#overview-view .wegweiser-back-button:focus-visible {
+  outline: 3px solid #023d6b;
+  outline-offset: 3px;
+}
+
+#overview-view .top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+#overview-view .top-actions .wegweiser-back-button {
+  margin: 0;
+}
+#overview-view .top-actions .reset-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid #023d6b;
+  border-radius: 10px;
+  background: #023d6b;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+#overview-view .top-actions .reset-button:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #023d6b;
+  color: #023d6b;
+}
+#overview-view .top-actions .reset-button:focus-visible {
+  outline: 3px solid #023d6b;
+  outline-offset: 3px;
+}
+#overview-view .top-actions .reset-button:disabled {
+  background: #ebebeb;
+  border-color: #adb5bd;
+  color: #777777;
+  cursor: default;
+}
+
+#overview-view .show-filtered-results {
+  display: inline-block;
+  margin: 12px 0 8px;
+  padding: 10px 16px;
+  border: 2px solid #023d6b;
+  border-radius: 10px;
+  background: #023d6b;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#overview-view .show-filtered-results:hover {
+  background: #fff;
+  color: #023d6b;
+}
+#overview-view .show-filtered-results:focus-visible,
+#overview-view #results:focus-visible {
+  outline: 3px solid #023d6b;
+  outline-offset: 3px;
+}
+
+#decision-view {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 1rem 0;
+}
+#decision-view .card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1rem 0;
+  border: 0;
+  border-top: 4px solid #023d6b;
+  box-shadow: none;
+  border-radius: 0;
+}
+#decision-view .tree,
+#decision-view .tree-panel { min-width: 0; width: 100%; }
+@media (max-width: 500px) {
+  #decision-view { padding: 16px .75rem 0; }
+}
+
+/* Suchleiste vorübergehend ausblenden */
+#overview-view .search-row {
+    display: none;
+}
+</style>
+</head>
+<body>
+<section id="decision-view">
+<main class="card">
+<h1 tabindex="-1">Wegweiser für Betreuende am FZJ</h1>
+<button aria-label="Zurück zur Übersicht" id="homeButton" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+</svg>
+</button>
+<button aria-label="Dunkles Farbschema aktivieren" data-theme-icon="sun" id="themeToggle" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="5"></circle>
+<line x1="12" x2="12" y1="1" y2="3"></line>
+<line x1="12" x2="12" y1="21" y2="23"></line>
+<line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line>
+<line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line>
+<line x1="1" x2="3" y1="12" y2="12"></line>
+<line x1="21" x2="23" y1="12" y2="12"></line>
+<line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line>
+<line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line>
+</svg>
+</button>
+<p class="small">
+      Nutzen Sie den nachfolgenden Wegweiser, um die verfügbaren
+      Beratungs- und Unterstützungsangebote zu filtern, oder
+      verschaffen Sie sich weiter unten einen Überblick über die hier
+      gelisteten Angebote für Betreuende und Promovierende am FZJ.
+      Bitte beachten Sie, dass weitere Informationen und zusätzliche
+      Angebote im FZJ-Intranet verfügbar sind.
+    </p>
+<div class="progress-wrapper">
+<div aria-label="Fortschritt im Beratungswegweiser" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-track" id="progressBar" role="progressbar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+</div>
+<div class="tree">
+<div class="tree-panel" id="tree-root"></div>
+</div>
+</main>
+</section>
+<section id="overview-view" hidden>
+<main class="beratungswegweiser">
+<div class="top-actions">
+<button id="back-to-decision" class="wegweiser-back-button" type="button">← Zurück zum Wegweiser</button>
+<button class="reset-button" disabled id="reset-button" type="button">Suche und Filter zurücksetzen</button>
+</div>
+<h2 id="overview-heading" tabindex="-1">Beratungs- und Unterstützungsangebote</h2>
+<!-- Freitextsuche -->
+<div class="search-row" role="search">
+<label class="search-label" for="suche">
+      Suchbegriff
+    </label>
+<div class="search-box">
+<span aria-hidden="true" class="search-symbol">⌕</span>
+<input autocomplete="off" id="suche" placeholder="Angebote und Themen durchsuchen …" type="search"/>
+<button aria-label="Suchbegriff löschen" class="search-clear" hidden="" id="search-clear" type="button">×</button>
+</div>
+</div>
+
+<!-- Filter -->
+<div class="filter-grid">
+
+<!-- Zielgruppe -->
+<div class="filter">
+<button aria-controls="panel-zielgruppe" aria-expanded="false" class="filter-button" id="button-zielgruppe" type="button">
+<span>Zielgruppe</span>
+<span aria-hidden="true" class="filter-count" hidden="" id="count-zielgruppe"></span>
+<span aria-hidden="true" class="filter-button-icon">▼</span>
+</button>
+<div class="filter-panel" hidden="" id="panel-zielgruppe">
+<fieldset class="filter-options">
+<legend>Zielgruppe auswählen</legend>
+<label class="filter-option">
+<input name="zielgruppe" type="radio" value="Promovierende"/>
+<span>Promovierende</span>
+</label>
+<label class="filter-option">
+<input name="zielgruppe" type="radio" value="Betreuende"/>
+<span>Betreuende</span>
+</label>
+</fieldset>
+</div>
+</div>
+
+<!-- Thema -->
+<div class="filter">
+<button aria-controls="panel-thema" aria-expanded="false" class="filter-button" id="button-thema" type="button">
+<span>Thema</span>
+<span aria-hidden="true" class="filter-count" hidden="" id="count-thema"></span>
+<span aria-hidden="true" class="filter-button-icon">▼</span>
+</button>
+<div class="filter-panel" hidden="" id="panel-thema">
+<fieldset class="filter-options">
+<legend>Themen auswählen</legend>
+<div id="options-thema"></div>
+</fieldset>
+</div>
+</div>
+
+<!-- Kontakt am FZJ -->
+<div class="filter">
+<button aria-controls="panel-beratungsstelle" aria-expanded="false" class="filter-button" id="button-beratungsstelle" type="button">
+<span>Kontakt am FZJ</span>
+<span aria-hidden="true" class="filter-count" hidden="" id="count-beratungsstelle"></span>
+<span aria-hidden="true" class="filter-button-icon">▼</span>
+</button>
+<div class="filter-panel" hidden="" id="panel-beratungsstelle">
+<fieldset class="filter-options">
+<legend>Kontakte am FZJ auswählen</legend>
+<div id="options-beratungsstelle"></div>
+</fieldset>
+</div>
+</div>
+</div>
+
+<div class="active-filters" id="active-filters"></div>
+
+<div class="result-controls">
+<button type="button" id="show-filtered-results" class="show-filtered-results" aria-controls="results">Ergebnisse anzeigen</button>
+<p aria-atomic="true" class="result-count" id="result-count" role="status"></p>
+
+</div>
+<!-- Ergebnisse -->
+<ul class="results" id="results" tabindex="-1" aria-label="Ergebnisliste der Beratungs- und Unterstützungsangebote"></ul>
+<p class="no-results" hidden="" id="no-results">
+    Für diese Suche und Filterauswahl wurden keine
+    passenden Beratungs- und Unterstützungsangebote gefunden.
+  </p>
+</main>
+</section>
+<script>
+
+    const treeData = [
+      {
+        "label": "Ich suche Informationen zu Angeboten am FZJ, um Wohlbefinden zu stärken oder Unterstützung in belastenden Situationen zu finden.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich suche Angebote zur Stärkung des allgemeinen Wohlbefindens.",
+            "color": "#adbde3",
+            "children": [
+              {
+                "label": "Ich suche Sportangebote am FZJ, um das Wohlbefinden zu stärken.",
+                "color": "#adbde3",
+                "selection": {"type": "topic", "values": ["Sport"]},
+                "children": []
+              },
+              {
+                "label": "Ich möchte soziale Aktivitäten am FZJ kennenlernen.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["austausch-b"]},
+                "children": []
+              },
+              {
+                "label": "Ich möchte mich zu Stressbewältigung und gesunder Ernährung informieren.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["p-e", "sozialberatung"]},
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Ich suche Unterstützung in belastenden persönlichen Situationen.",
+            "color": "#adbde3",
+            "children": [
+              {
+                "label": "Ich fühle mich stressbedingt stark belastet und suche Unterstützung.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["sozialberatung"]},
+                "children": []
+              },
+              {
+                "label": "Ich suche Unterstützung bei Erfahrungen, Beobachtungen oder Fällen von Diskriminierung und/oder sexueller Belästigung.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["gb", "sozialberatung", "bfc"]},
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "label": "Ich suche Unterstützung bei Konflikten oder schwierigen Situationen.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich suche eine Einschätzung zu Fragen der guten wissenschaftlichen Praxis oder möchte einen möglichen Verstoß melden.",
+            "color": "#adbde3",
+            "selection": {"type": "ids", "values": ["ombud"]},
+            "children": []
+          },
+          {
+            "label": "Ich habe Fragen zu Diskriminierung, sexueller Belästigung oder entsprechenden Vorwürfen.",
+            "color": "#adbde3",
+            "children": [
+              {
+                "label": "Ich möchte mich über eine mögliche Diskriminierung und/oder sexuelle Belästigung offiziell beschweren.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["agg"]},
+                "children": []
+              },
+              {
+                "label": "In meinem Team gibt es einen Vorwurf von Diskriminierung und/oder sexueller Belästigung, und ich suche Unterstützung.",
+                "color": "#adbde3",
+                "children": [
+                  {
+                    "label": "Ich möchte eine vertrauliche Erstberatung zur Einordnung der Situation und zu möglichen nächsten Schritten.",
+                    "color": "#adbde3",
+                    "selection": {"type": "ids", "values": ["sozialberatung"]},
+                    "children": []
+                  },
+                  {
+                    "label": "Ich suche Unterstützung im Umgang mit dem Vorwurf und gegebenenfalls bei einer Klärung oder Vermittlung im Team.",
+                    "color": "#adbde3",
+                    "selection": {"type": "ids", "values": ["gb"]},
+                    "children": []
+                  },
+                  {
+                    "label": "Ich möchte mich zu institutionellen Handlungsmöglichkeiten und unterstützenden Maßnahmen im Teamkontext beraten lassen.",
+                    "color": "#adbde3",
+                    "selection": {"type": "ids", "values": ["bfc"]},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Ich erlebe Schwierigkeiten in der Betreuung oder Kommunikation mit meiner:m Promovierenden.",
+            "color": "#adbde3",
+            "selection": {"type": "ids", "values": ["judocs-beratung", "judocs-betreuende"]},
+            "children": []
+          },
+          {
+            "label": "Ich habe regelwidriges oder fragwürdiges Verhalten beobachtet oder erlebt und suche Beratung mit der Möglichkeit einer rechtlichen Einschätzung.",
+            "color": "#adbde3",
+            "children": [
+              {
+                "label": "Ich möchte einen Sachverhalt anonym melden.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["compliance"]},
+                "children": []
+              },
+              {
+                "label": "Ich möchte vertraulich beraten werden, mit der Möglichkeit einer formalen Prüfung oder Ermittlung, z. B. bei Korruptionsverdacht oder Verstößen gegen interne Richtlinien.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["compliance"]},
+                "children": []
+              },
+              {
+                "label": "Ich möchte Beratung und Unterstützung durch den Betriebsrat erhalten, gegebenenfalls auch zur Klärung oder Vermittlung in einem Konflikt.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["br"]},
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "label": "Ich suche Informationen und Unterstützung zu besonderen Lebenssituationen.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich suche Informationen für Mitarbeitende mit Care-Verantwortung, z. B. für Kinder oder pflegebedürftige Angehörige.",
+            "color": "#adbde3",
+            "selection": {"type": "ids", "values": ["bfc"]},
+            "children": []
+          },
+          {
+            "label": "Ich suche Unterstützung für internationale Mitarbeitende am FZJ, z. B. zu aufenthaltsrechtlichen, sozialrechtlichen oder steuerrechtlichen Fragen.",
+            "color": "#adbde3",
+            "selection": {"type": "ids", "values": ["international"]},
+            "children": []
+          },
+          {
+            "label": "Ich suche Unterstützung für Mitarbeitende mit besonderen gesundheitlichen Bedarfen.",
+            "color": "#adbde3",
+            "selection": {"type": "ids", "values": ["sbv", "sozialberatung"]},
+            "children": []
+          }
+        ]
+      },
+
+      {
+        "label": "Ich möchte meine Betreuungskompetenzen weiterentwickeln.",
+        "color": "#adbde3",
+        "selection": {"type": "ids", "values": ["judocs-betreuende"]},
+        "children": []
+      },
+
+      {
+        "label": "Ich suche zentrale Unterstützungsangebote und Services des FZJ für den Forschungsalltag oder für administrative Aufgaben.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich suche Angebote zur Unterstützung im Forschungsalltag.",
+            "color": "#adbde3",
+            "children": [
+              {
+                "label": "Ich suche Informationen und Unterstützung zu nationalen und internationalen Kooperationen, z. B. Anbahnung, Partnerstrukturen oder formale Rahmenbedingungen.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["nib"]},
+                "children": []
+              },
+              {
+                "label": "Ich suche Informationen zu Mobilitäts- und Förderprogrammen für Early Career Researchers in meinem Team, z. B. Reisen, Austausch, Stipendien oder Preise.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["mobilitaet"]},
+                "children": []
+              },
+              {
+                "label": "Ich suche Unterstützung zu Innovation, Transfer und Anwendungsmöglichkeiten meiner Forschung, z. B. Patente, Ausgründungen, Transfer- oder Kooperationsmöglichkeiten.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["i"]},
+                "children": []
+              },
+              {
+                "label": "Ich möchte Diversity, Equity & Inclusion (DEI) stärker in meiner Forschung berücksichtigen und/oder suche Unterstützung bei der Integration entsprechender Aspekte in Drittmittelanträge.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["dei"]},
+                "children": []
+              },
+              {
+                "label": "Ich suche Informationen und Unterstützung rund um Publikationen, z. B. Open Access, Bibliometrie, Forschungsdatenmanagement oder Finanzierungsmöglichkeiten.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["zb"]},
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Ich suche Angebote zur Unterstützung bei administrativen Aufgaben.",
+            "color": "#adbde3",
+            "children": [
+              {
+                "label": "Ich suche IT-Unterstützung.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["its"]},
+                "children": []
+              },
+              {
+                "label": "Ich suche Unterstützung bei grafischer Gestaltung und Drucksachen.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["m-sg"]},
+                "children": []
+              },
+              {
+                "label": "Ich habe Fragen zu Verträgen oder administrativen Abläufen.",
+                "color": "#adbde3",
+                "selection": {"type": "ids", "values": ["p-b"]},
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "label": "Ich möchte mich vernetzen und austauschen.",
+        "color": "#adbde3",
+        "children": [
+          {
+            "label": "Ich möchte mich mit anderen Betreuenden vernetzen.",
+            "color": "#adbde3",
+            "selection": {"type": "ids", "values": ["austausch-b"]},
+            "children": []
+          },
+          {
+            "label": "Ich interessiere mich für wissenschaftliche oder fachliche Netzwerke am FZJ.",
+            "color": "#adbde3",
+            "selection": {"type": "topic", "values": ["Netzwerke"]},
+            "children": []
+          },
+          {
+            "label": "Ich suche themen- oder zielgruppenspezifische Netzwerke oder Communities.",
+            "color": "#adbde3",
+            "selection": {"type": "ids", "values": ["austausch-b"]},
+            "children": []
+          }
+        ]
+      }
+    ];
+
+    const root = document.getElementById('tree-root');
+    const themeBtn = document.getElementById('themeToggle');
+    const homeBtn = document.getElementById('homeButton');
+    const progressFill = document.getElementById('progressFill');
+    const progressBar = document.getElementById('progressBar');
+    const card = document.querySelector('.card');
+
+    let stack = [];
+
+    let focusHistory = [];
+
+    function getMaxDepth(node){
+      if(
+        !node ||
+        !node.children ||
+        node.children.length === 0
+      ){
+        return 0;
+      }
+
+      return 1 + Math.max(
+        ...node.children.map(c => getMaxDepth(c))
+      );
+    }
+
+    function updateProgress(){
+      const current =
+        stack.length === 0
+          ? { children: treeData }
+          : stack[stack.length - 1];
+
+      const currentDepth = stack.length;
+      const maxRemaining = getMaxDepth(current);
+      const total = currentDepth + maxRemaining;
+
+      const percent =
+        total > 0
+          ? Math.round((currentDepth / total) * 100)
+          : 0;
+
+      progressFill.style.width = percent + '%';
+
+      progressBar.setAttribute(
+        'aria-valuenow',
+        String(percent)
+      );
+    }
+
+    function hexToRgba(hex, alpha){
+      const h = hex.replace('#', '');
+
+      const full =
+        h.length === 3
+          ? h.split('').map(c => c + c).join('')
+          : h;
+
+      const v = parseInt(full, 16);
+
+      const r = (v >> 16) & 255;
+      const g = (v >> 8) & 255;
+      const b = v & 255;
+
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    /* Neue Ebene öffnen. ID des aktivierten Buttons speichern.*/
+    function activateNode(item, buttonId){
+      if(
+        item.children &&
+        item.children.length
+      ){
+        focusHistory.push(buttonId);
+        stack.push(item);
+
+        renderLevel(
+          item.children,
+          'forward',
+          true
+        );
+      }
+    }
+
+    function renderLevel(
+      items,
+      direction = 'forward',
+      moveFocus = true,
+      restoreFocusId = null
+    ){
+      root.innerHTML = '';
+
+      const current =
+        stack.length === 0
+          ? null
+          : stack[stack.length - 1];
+
+      const currentColor =
+        current && current.color
+          ? current.color
+          : null;
+
+      card.style.borderTopColor =
+        currentColor || 'var(--accent)';
+
+      if(stack.length > 0){
+        const backBtn =
+          document.createElement('button');
+
+        backBtn.type = 'button';
+        backBtn.className = 'node back-node';
+        backBtn.textContent = '← Zurück';
+
+        backBtn.style.borderColor =
+          currentColor || 'var(--accent)';
+
+        backBtn.style.background =
+          currentColor
+            ? hexToRgba(currentColor, 0.06)
+            : 'var(--btn-bg)';
+
+        backBtn.style.color =
+          'var(--btn-color)';
+
+        backBtn.addEventListener(
+          'click',
+          () => {
+            stack.pop();
+
+            const previousButtonId =
+              focusHistory.pop() || null;
+
+            const previousItems =
+              stack.length === 0
+                ? treeData
+                : stack[stack.length - 1].children;
+
+            renderLevel(
+              previousItems,
+              'back',
+              true,
+              previousButtonId
+            );
+          }
+        );
+
+        root.appendChild(backBtn);
+      }
+
+      /*Auswahlmöglichkeiten*/
+      items.forEach((item, index) => {
+
+        const elementId =
+          `choice-${stack.length}-${index}`;
+
+        if(item.selection){
+          const link = document.createElement('button');
+          link.type = 'button';
+          link.className = 'node leaf-node ' + (direction === 'back' ? 'slide-from-left' : 'slide-from-right');
+          link.id = elementId;
+          link.textContent = item.label;
+          link.style.borderColor = item.color || '#888';
+          link.style.background = hexToRgba(item.color || '#888', 0.50);
+          link.style.color = 'var(--btn-color)';
+          link.addEventListener('click', () => {
+            progressFill.style.width = '100%';
+            progressBar.setAttribute('aria-valuenow','100');
+            openOverviewFromSelection(item.selection);
+          });
+          root.appendChild(link);
+          return;
+        }
+
+        const btn =
+          document.createElement('button');
+
+        btn.type = 'button';
+
+        btn.className =
+          'node ' +
+          (
+            direction === 'back'
+              ? 'slide-from-left'
+              : 'slide-from-right'
+          );
+
+        btn.id = elementId;
+        btn.textContent = item.label;
+
+        btn.style.borderColor =
+          item.color || '#888';
+
+        btn.style.background =
+          hexToRgba(
+            item.color || '#888',
+            0.50
+          );
+
+        btn.style.color =
+          'var(--btn-color)';
+
+        btn.addEventListener(
+          'click',
+          () => {
+
+            activateNode(
+              item,
+              elementId
+            );
+          }
+        );
+
+        root.appendChild(btn);
+      });
+
+      updateProgress();
+
+      if(moveFocus){
+
+        if(
+          direction === 'back' &&
+          restoreFocusId
+        ){
+          const previousChoice =
+            document.getElementById(
+              restoreFocusId
+            );
+
+          if(previousChoice){
+            previousChoice.focus();
+            return;
+          }
+        }
+
+        /*Zurück-Button überspringen.*/
+        if(direction === 'forward'){
+          const choices =
+            root.querySelectorAll('.node');
+
+          const firstChoice =
+            stack.length > 0
+              ? choices[1]
+              : choices[0];
+
+          if(firstChoice){
+            firstChoice.focus();
+          }
+
+        }
+      }
+    }
+
+    renderLevel(
+      treeData,
+      'forward',
+      false
+    );
+
+    /*Icons für Farbschema-Schaltfläche.*/
+    const sunSVG = `
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    `;
+
+    const moonSVG = `
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+        />
+      </svg>
+    `;
+
+    /*Farbschemawechsel*/
+    themeBtn.addEventListener(
+      'click',
+      () => {
+        document.getElementById('decision-view').classList.toggle('dark');
+
+        const isDark =
+          document.getElementById('decision-view').classList.contains('dark');
+
+        themeBtn.innerHTML =
+          isDark
+            ? moonSVG
+            : sunSVG;
+
+        themeBtn.setAttribute(
+          'aria-label',
+          isDark
+            ? 'Helles Farbschema aktivieren'
+            : 'Dunkles Farbschema aktivieren'
+        );
+      }
+    );
+
+    homeBtn.addEventListener(
+      'click',
+      () => {
+        stack = [];
+        focusHistory = [];
+
+        renderLevel(
+          treeData,
+          'back',
+          false
+        );
+      }
+    );
+
+/* ============================================================
+   Grundeinstellungen
+   ============================================================ */
+
+const BASE_URL =
+  "https://www.fz-juelich.de/de/forschung/unsere-forschung/" +
+  "wissenschaftlicher-nachwuchs/hilfe-und-unterstuetzung-am-fzj/";
+
+const FILTER_LABELS = {
+  zielgruppe: "Zielgruppe",
+  thema: "Thema",
+  beratungsstelle: "Kontakt am FZJ"
+};
+
+/* ============================================================
+   Beratungs- und Unterstützungsangebote
+   
+   Icons: assets/icon_ID.jpg
+   suchwoerter: ["Synonym", "Alternative Bezeichnung"]
+   ============================================================ */
+
+const angebote = [
+  {
+    title: "AGG-Beschwerdestelle",
+    id: "agg",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["AGG", "DSBG", "Gleichstellung", "Diskriminierung"],
+    beratungsstelle: [],
+    suchwoerter: []
+  },
+  {
+    title: "Sozialberatung",
+    id: "sozialberatung",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Sozialberatung", "DSBG", "Stress", "Diskriminierung"],
+    beratungsstelle: ["Sozialberatung"],
+    suchwoerter: []
+  },
+  {
+    title: "Gleichstellungsbeauftragte",
+    id: "gb",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Gleichstellung", "Diskriminierung", "DSBG"],
+    beratungsstelle: [],
+    suchwoerter: []
+  },
+  {
+    title: "Ombudspersonen",
+    id: "ombud",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Ombud", "Autorenschaft"],
+    beratungsstelle: ["Ombud"],
+    suchwoerter: []
+  },
+  {
+    title: "JuDocS-Beratung in Betreuungskonflikten",
+    id: "judocs-beratung",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["JuDocS", "Promotion", "Konflikt", "Betreuung"],
+    beratungsstelle: ["JuDocS"],
+    suchwoerter: []
+  },
+  {
+    title: "JuDocS Angebote für Betreuende",
+    id: "judocs-betreuende",
+    zielgruppe: ["Betreuende"],
+    thema: ["Weiterbildung", "Training"],
+    beratungsstelle: ["JuDocS"],
+    suchwoerter: []
+  },
+  {
+    title: "Hinweisgebersystem",
+    id: "compliance",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Korruption", "Compliance"],
+    beratungsstelle: ["Compliance"],
+    suchwoerter: []
+  },
+  {
+    title: "Betriebsrat",
+    id: "br",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Konflikt", "Arbeitsrecht", "Betriebsvereinbarung"],
+    beratungsstelle: ["BR"],
+    suchwoerter: []
+  },
+  {
+    title: "Büro für Chancengleichheit",
+    id: "bfc",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: [
+      "DSBG",
+      "Diversity",
+      "Inklusion",
+      "Care-Arbeit",
+      "Vereinbarkeit"
+    ],
+    beratungsstelle: ["BfC"],
+    suchwoerter: []
+  },
+  {
+    title: "Schwerbehindertenvertretung",
+    id: "sbv",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: [
+      "Gleichstellung",
+      "Behinderung",
+      "BEM",
+      "Chronische Erkrankung",
+      "SBV"
+    ],
+    beratungsstelle: ["SBV"],
+    suchwoerter: []
+  },
+  {
+    title: "Betriebsärztlicher Dienst",
+    id: "p-m",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Gesundheit", "Arbeitsmedizin"],
+    beratungsstelle: ["PM"],
+    suchwoerter: []
+  },
+  {
+    title: "International Advisory Services",
+    id: "international",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["International"],
+    beratungsstelle: ["International"],
+    suchwoerter: []
+  },
+  {
+    title: "Betriebssportgemeinschaft",
+    id: "bsg",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Sport", "BSG"],
+    beratungsstelle: ["BSG"],
+    suchwoerter: []
+  },
+  {
+    title: "P-E-Trainingsprogramm",
+    id: "p-e",
+    zielgruppe: ["Betreuende"],
+    thema: ["Training", "Weiterbildung"],
+    beratungsstelle: [],
+    suchwoerter: []
+  },
+  {
+    title: "Austausch, Netzwerke und Engagement für Promovierende",
+    id: "austausch-p",
+    zielgruppe: ["Promovierende"],
+    thema: ["DocTeam", "Austausch", "Netzwerke", "Communities"],
+    beratungsstelle: ["DocTeam"],
+    suchwoerter: []
+  },
+  {
+    title: "Austausch, Netzwerke und Angebote für Betreuende",
+    id: "austausch-b",
+    zielgruppe: ["Betreuende"],
+    thema: [
+      "Netzwerke",
+      "Austausch",
+      "Communities",
+      "Supervisors' Forum",
+      "PGS"
+    ],
+    beratungsstelle: ["Supervisors' Forum", "PGS"],
+    suchwoerter: []
+  },
+  {
+    title: "Career Center (CC)",
+    id: "cc",
+    zielgruppe: ["Promovierende"],
+    thema: [],
+    beratungsstelle: [],
+    suchwoerter: []
+  },
+  {
+    title: "Mobilitäts- und Förderprogramme",
+    id: "mobilitaet",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Mobilität", "Preise", "Auslandsaufenthalt"],
+    beratungsstelle: [],
+    suchwoerter: []
+  },
+  {
+    title: "Innovation, Transfer und Anwendungsmöglichkeiten",
+    id: "i",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Innovation", "Transfer", "Patente", "Start-up", "Spin-off"],
+    beratungsstelle: [],
+    suchwoerter: []
+  },
+  {
+    title: "IT-Services",
+    id: "its",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["ITS", "Software", "Hardware"],
+    beratungsstelle: ["ITS"],
+    suchwoerter: []
+  },
+  {
+    title: "DokMS",
+    id: "dokms",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["DokMS", "TFS"],
+    beratungsstelle: [],
+    suchwoerter: []
+  },
+  {
+    title: "Zentralbibliothek",
+    id: "zb",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Publikationen", "FDM", "Open Access", "Literaturrecherche"],
+    beratungsstelle: ["ZB"],
+    suchwoerter: []
+  },
+  {
+    title: "Grafische Medien",
+    id: "m-sg",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Grafik", "Druck", "Poster"],
+    beratungsstelle: ["Grafik", "M-SG"],
+    suchwoerter: []
+  },
+  {
+    title: "Personalbetreuung",
+    id: "p-b",
+    zielgruppe: ["Betreuende", "Promovierende"],
+    thema: ["Personal"],
+    beratungsstelle: ["Personal", "P-B"],
+    suchwoerter: []
+  },
+  {
+    title: "Nationale und internationale Kooperationen",
+    id: "nib",
+    zielgruppe: ["Betreuende"],
+    thema: ["Kooperationen"],
+    beratungsstelle: ["NIB"],
+    suchwoerter: []
+  },
+  {
+    title: "DEI in Forschung und Drittmittelanträgen",
+    id: "dei",
+    zielgruppe: ["Betreuende"],
+    thema: ["Diversity", "Inklusion", "Gleichstellung", "DEI"],
+    beratungsstelle: [],
+    suchwoerter: []
+  }
+];
+
+const state = {
+  suche: "",
+  zielgruppe: null,
+  thema: new Set(),
+  beratungsstelle: new Set(),
+  selectedIds: new Set()
+};
+
+const $ = id => document.getElementById(id);
+
+const searchInput = $("suche");
+const clearSearch = $("search-clear");
+const results = $("results");
+const resultCount = $("result-count");
+const noResults = $("no-results");
+const resetButton = $("reset-button");
+const chips = $("active-filters");
+
+const filterButtons = [
+  ...document.querySelectorAll("#overview-view .filter-button")
+];
+
+/* ============================================================
+   Freitextsuche
+   ============================================================ */
+
+function normalize(value) {
+  return String(value)
+    .toLocaleLowerCase("de")
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+function searchForms(value) {
+  const normalized = normalize(value);
+
+  return [
+    normalized,
+    normalized
+      .replace(/ae/g, "a")
+      .replace(/oe/g, "o")
+      .replace(/ue/g, "u")
+  ];
+}
+
+function matchesSearch(angebot) {
+  const terms = state.suche
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (!terms.length) return true;
+
+  const fields = [
+    angebot.title,
+    ...angebot.zielgruppe,
+    ...angebot.thema,
+    ...angebot.beratungsstelle,
+    ...angebot.suchwoerter
+  ];
+
+  return terms.every(term =>
+    fields.some(field =>
+      searchForms(term).some(needle =>
+        searchForms(field).some(haystack =>
+          haystack.includes(needle)
+        )
+      )
+    )
+  );
+}
+
+/* ============================================================
+   Filterlogik
+
+   Innerhalb einer Gruppe: ODER
+   Zwischen Gruppen: UND
+   ============================================================ */
+
+function matchesAny(values, selected) {
+  return (
+    selected.size === 0 ||
+    [...selected].some(value => values.includes(value))
+  );
+}
+
+function matches(angebot) {
+  return (
+    (state.selectedIds.size === 0 || state.selectedIds.has(angebot.id)) &&
+    matchesSearch(angebot) &&
+    (
+      state.zielgruppe === null ||
+      angebot.zielgruppe.includes(state.zielgruppe)
+    ) &&
+    matchesAny(angebot.thema, state.thema) &&
+    matchesAny(
+      angebot.beratungsstelle,
+      state.beratungsstelle
+    )
+  );
+}
+
+function createOptions(field) {
+  const values = [
+    ...new Set(angebote.flatMap(a => a[field]))
+  ].sort((a, b) =>
+    a.localeCompare(b, "de", {
+      sensitivity: "base"
+    })
+  );
+
+  const container = $("options-" + field);
+
+  values.forEach(value => {
+    const label = document.createElement("label");
+    label.className = "filter-option";
+
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = value;
+    input.dataset.filter = field;
+
+    input.addEventListener("change", () => {
+      if (input.checked) {
+        state[field].add(value);
+      } else {
+        state[field].delete(value);
+      }
+
+      update();
+    });
+
+    const text = document.createElement("span");
+    text.textContent = value;
+
+    label.append(input, text);
+    container.append(label);
+  });
+}
+
+function removeFilter(field, value) {
+  if (field === "zielgruppe") {
+    state.zielgruppe = null;
+
+    document
+      .querySelectorAll('input[name="zielgruppe"]')
+      .forEach(input => {
+        input.checked = false;
+      });
+
+  } else {
+    state[field].delete(value);
+
+    document
+      .querySelectorAll(`input[data-filter="${field}"]`)
+      .forEach(input => {
+        if (input.value === value) {
+          input.checked = false;
+        }
+      });
+  }
+
+  update();
+}
+
+/* ============================================================
+   Ergebnisse-Overview
+   ============================================================ */
+
+function createCard(angebot) {
+  const item = document.createElement("li");
+  item.className = "result-item";
+
+  const link = document.createElement("a");
+  link.className = "result-link";
+  link.href = BASE_URL + encodeURIComponent(angebot.id);
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.referrerPolicy = "no-referrer";
+
+  link.setAttribute(
+    "aria-label",
+    `${angebot.title} (öffnet in neuem Tab)`
+  );
+
+  /* Icons in Assets */
+
+  const imageArea = document.createElement("div");
+  imageArea.className = "result-image";
+
+  const image = document.createElement("img");
+  image.src = `assets/icon_${angebot.id}.jpg`;
+  image.alt = "";
+  image.loading = "lazy";
+
+  imageArea.append(image);
+
+  const content = document.createElement("div");
+  content.className = "result-content";
+
+  const title = document.createElement("span");
+  title.className = "result-title";
+  title.textContent = angebot.title;
+
+  content.append(title);
+  link.append(imageArea, content);
+  item.append(link);
+
+  return item;
+}
+
+/* ============================================================
+   Ergebnisse
+   ============================================================ */
+
+function renderResults() {
+  const found = angebote
+    .filter(matches)
+    .sort((a, b) =>
+      a.title.localeCompare(b.title, "de", {
+        sensitivity: "base"
+      })
+    );
+
+  results.replaceChildren(
+    ...found.map(createCard)
+  );
+
+  resultCount.textContent =
+    found.length === 1
+      ? "1 Ergebnis"
+      : `${found.length} Ergebnisse`;
+
+  noResults.hidden = found.length !== 0;
+}
+
+function renderChips() {
+  const selected = [];
+
+  if (state.selectedIds.size) {
+    const names = angebote.filter(a => state.selectedIds.has(a.id)).map(a => a.title).join(", ");
+    selected.push(["selectedIds", names]);
+  }
+
+  if (state.zielgruppe) {
+    selected.push([
+      "zielgruppe",
+      state.zielgruppe
+    ]);
+  }
+
+  for (const field of ["thema", "beratungsstelle"]) {
+    for (const value of state[field]) {
+      selected.push([field, value]);
+    }
+  }
+
+  chips.replaceChildren(
+    ...selected.map(([field, value]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter-chip";
+
+      button.setAttribute(
+        "aria-label",
+        `${field === "selectedIds" ? "Wegweiser-Auswahl" : FILTER_LABELS[field]}: ${value} entfernen`
+      );
+
+      const text = document.createElement("span");
+      text.textContent = value;
+
+      const close = document.createElement("span");
+      close.textContent = "×";
+      close.setAttribute("aria-hidden", "true");
+
+      button.append(text, close);
+
+      button.addEventListener("click", () => {
+        const buttons = [...chips.querySelectorAll(".filter-chip")];
+        const index = buttons.indexOf(button);
+        if (field === "selectedIds") { state.selectedIds.clear(); update(); }
+        else removeFilter(field, value);
+        const remaining = [...chips.querySelectorAll(".filter-chip")];
+        const target = remaining[Math.min(index, remaining.length - 1)] || (field === "selectedIds" ? resetButton : $("button-" + field));
+        target.focus();
+      });
+
+      return button;
+    })
+  );
+}
+
+function update() {
+  renderResults();
+  renderChips();
+
+  for (const field of Object.keys(FILTER_LABELS)) {
+    const selected =
+      field === "zielgruppe"
+        ? Number(state.zielgruppe !== null)
+        : state[field].size;
+
+    const badge = $("count-" + field);
+
+    badge.hidden = selected === 0;
+    badge.textContent = selected ? String(selected) : "";
+
+    const trigger = $("button-" + field);
+    trigger.removeAttribute("aria-label");
+    const countId = "count-" + field;
+    if (selected) {
+      trigger.setAttribute("aria-describedby", countId);
+      badge.setAttribute("aria-label", `${selected} ausgewählt`);
+      badge.removeAttribute("aria-hidden");
+    } else {
+      trigger.removeAttribute("aria-describedby");
+      badge.removeAttribute("aria-label");
+      badge.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  resetButton.disabled = !(
+    state.suche.trim() ||
+    state.zielgruppe ||
+    state.thema.size ||
+    state.beratungsstelle.size ||
+    state.selectedIds.size
+  );
+
+  clearSearch.hidden = !searchInput.value;
+  updateUrl();
+}
+
+function closePanels(except = null) {
+  filterButtons.forEach(button => {
+    if (button === except) return;
+
+    button.setAttribute("aria-expanded", "false");
+
+    const panelId = button.getAttribute("aria-controls");
+    $(panelId).hidden = true;
+  });
+}
+
+/* ============================================================
+   Suche und Filter zurücksetzen
+   ============================================================ */
+
+function resetAll() {
+  state.suche = "";
+  state.zielgruppe = null;
+  state.thema.clear();
+  state.beratungsstelle.clear();
+  state.selectedIds.clear();
+
+  searchInput.value = "";
+  closePanels();
+
+  document
+    .querySelectorAll(
+      '#overview-view input[type="radio"], #overview-view input[type="checkbox"]'
+    )
+    .forEach(input => {
+      input.checked = false;
+    });
+
+  update();
+}
+
+/* ============================================================
+   URL-Parameter
+   ============================================================ */
+
+function readUrlParams() {
+  state.suche = "";
+  state.zielgruppe = null;
+  state.thema.clear();
+  state.beratungsstelle.clear();
+  state.selectedIds.clear();
+  document.querySelectorAll('#overview-view input[type="radio"], #overview-view input[type="checkbox"]').forEach(input => {
+    input.checked = false;
+  });
+  const params = new URLSearchParams(window.location.search);
+
+  for (const id of params.getAll("angebot")) {
+    if (angebote.some(a => a.id === id)) state.selectedIds.add(id);
+  }
+
+  // Suchbegriff
+  state.suche = params.get("suche") || "";
+  searchInput.value = state.suche;
+
+  // Zielgruppe
+  const zielgruppe = params.get("zielgruppe");
+
+  const radio = [
+    ...document.querySelectorAll('#overview-view input[name="zielgruppe"]')
+  ].find(input => input.value === zielgruppe);
+
+  if (radio) {
+    radio.checked = true;
+    state.zielgruppe = radio.value;
+  }
+
+  // Themen und Kontakte (Mehrfachauswahl)
+  for (const field of ["thema", "beratungsstelle"]) {
+    const values = params.getAll(field);
+
+    document
+      .querySelectorAll(`input[data-filter="${field}"]`)
+      .forEach(input => {
+        if (values.includes(input.value)) {
+          input.checked = true;
+          state[field].add(input.value);
+        }
+      });
+  }
+}
+
+function updateUrl() {
+  if (document.getElementById("overview-view").hidden) return;
+  const params = new URLSearchParams();
+  params.set("ansicht", "angebote");
+
+  for (const id of [...state.selectedIds].sort()) params.append("angebot", id);
+
+  if (state.suche.trim()) {
+    params.set("suche", state.suche.trim());
+  }
+
+  if (state.zielgruppe) {
+    params.set("zielgruppe", state.zielgruppe);
+  }
+
+  for (const field of ["thema", "beratungsstelle"]) {
+    [...state[field]]
+      .sort((a, b) => a.localeCompare(b, "de"))
+      .forEach(value => params.append(field, value));
+  }
+
+  const query = params.toString();
+
+  const url =
+    window.location.pathname +
+    (query ? `?${query}` : "") +
+    window.location.hash;
+
+  window.history.replaceState(null, "", url);
+}
+
+/* ============================================================
+   Ereignisse und Initialisierung
+   ============================================================ */
+
+let initialized = false;
+function init() {
+  if (initialized) return;
+  initialized = true;
+
+  createOptions("thema");
+  createOptions("beratungsstelle");
+
+  /* Zielgruppe */
+
+  document
+    .querySelectorAll('input[name="zielgruppe"]')
+    .forEach(input => {
+      input.addEventListener("change", () => {
+        state.zielgruppe = input.value;
+        update();
+      });
+    });
+
+  /* Freitextsuche */
+
+  searchInput.addEventListener("input", () => {
+    state.suche = searchInput.value;
+    update();
+  });
+
+  clearSearch.addEventListener("click", () => {
+    searchInput.value = "";
+    state.suche = "";
+    update();
+    searchInput.focus();
+  });
+
+  resetButton.addEventListener("click", resetAll);
+  document.getElementById("show-filtered-results").addEventListener("click", () => {
+    closePanels();
+    results.focus();
+  });
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const panel = $(
+        button.getAttribute("aria-controls")
+      );
+
+      const opening = panel.hidden;
+
+      closePanels(button);
+
+      panel.hidden = !opening;
+
+      button.setAttribute(
+        "aria-expanded",
+        String(opening)
+      );
+
+      if (opening) {
+        const firstOption = panel.querySelector('input:not(:disabled)');
+        if (firstOption) firstOption.focus();
+      }
+    });
+  });
+
+  document.getElementById("overview-view").addEventListener("focusout", event => {
+    const filter = event.target.closest(".filter");
+    if (!filter) return;
+    if (event.relatedTarget && !filter.contains(event.relatedTarget)) {
+      const button = filter.querySelector(".filter-button");
+      if (button && button.getAttribute("aria-expanded") === "true") {
+        closePanels();
+      }
+    }
+  });
+
+  document.addEventListener("click", event => {
+    if (!event.target.closest("#overview-view .filter")) {
+      closePanels();
+    }
+  });
+
+  /* Escape */
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    const open = filterButtons.find(
+      button =>
+        button.getAttribute("aria-expanded") === "true"
+    );
+
+    if (open) {
+      event.preventDefault();
+      closePanels();
+      open.focus();
+    }
+  });
+
+  readUrlParams();
+  update();
+}
+
+/* Ansichtssteuerung */
+const decisionView = document.getElementById("decision-view");
+const overviewView = document.getElementById("overview-view");
+
+function showOverview() {
+  decisionView.hidden = true;
+  overviewView.hidden = false;
+  update();
+  document.getElementById("overview-heading").focus();
+}
+
+function openOverviewFromSelection(selection) {
+  resetAll();
+  if (selection.type === "topic") {
+    for (const value of selection.values) {
+      state.thema.add(value);
+      document.querySelectorAll('input[data-filter="thema"]').forEach(input => {
+        if (input.value === value) input.checked = true;
+      });
+    }
+  } else {
+    for (const id of selection.values) state.selectedIds.add(id);
+  }
+  showOverview();
+}
+
+function showDecision() {
+  closePanels();
+  overviewView.hidden = true;
+  decisionView.hidden = false;
+  window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+  document.querySelector("#decision-view h1").focus();
+}
+
+document.getElementById("back-to-decision").addEventListener("click", showDecision);
+init();
+const initialParams = new URLSearchParams(window.location.search);
+if (initialParams.get("ansicht") === "angebote" ||
+    ["suche","zielgruppe","thema","beratungsstelle","angebot"].some(key => initialParams.has(key))) {
+  showOverview();
+}
+
+</script>
+</body>
+</html>
