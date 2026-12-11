@@ -963,7 +963,7 @@
             "selection": {
               "type": "ids",
               "values": [
-                "agg"
+                "a"
               ]
             }
           },
@@ -1606,7 +1606,7 @@ const FILTER_LABELS = {
 
 const angebote = [
   {
-    "id": "agg",
+    "id": "a",
     "title": "AGG Complaints Office (Law, R)",
     "zielgruppe": [
       "Supervisors",
@@ -1621,7 +1621,8 @@ const angebote = [
     "beratungsstelle": [
       "Law, R"
     ],
-    "suchwoerter": []
+    "suchwoerter": [],
+    "link": "https://www.fz-juelich.de/en/research/research-fields/young-scientists/help-and-support-at-fzj/a"
   },
   {
     "id": "social-counselling",
@@ -2227,7 +2228,7 @@ function createCard(angebot) {
 
   const link = document.createElement("a");
   link.className = "result-link";
-  link.href = BASE_URL + encodeURIComponent(angebot.id);
+  link.href = angebot.link || (BASE_URL + encodeURIComponent(angebot.id));
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.referrerPolicy = "no-referrer";
@@ -2243,8 +2244,8 @@ function createCard(angebot) {
   imageArea.className = "result-image";
 
   const image = document.createElement("img");
-  image.src = `assets/icon_${angebot.id}.jpg`;
-  image.alt = "";
+  image.src = angebot.image || `assets/icon_${angebot.id}.jpg`;
+  image.alt = angebot.imageAlt || "";
   image.loading = "lazy";
 
   imageArea.append(image);
